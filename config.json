@@ -1,1 +1,139 @@
-
+{
+  "profile": {
+    "brandName": "Nguyen Bang",
+    "subTag": "Nguyen Bang 👑",
+    "profileName": "Nguyen Bang 👑",
+    "heroSubtitle": "Menu Game Đỉnh Cao - Trải Nghiệm Mượt Mà",
+    "avatar": "avatar.png",
+    "socials": [
+      {
+        "id": "acc_chinh",
+        "label": "Acc chính",
+        "url": "THAY_LINK_ACC_CHINH_O_DAY",
+        "iconClass": "fa-brands fa-tiktok",
+        "circleClass": "s-tiktok",
+        "textIcon": ""
+      },
+      {
+        "id": "nhom_lay_file",
+        "label": "Nhóm lấy file",
+        "url": "THAY_LINK_NHOM_LAY_FILE_O_DAY",
+        "iconClass": "fa-brands fa-telegram",
+        "circleClass": "s-telegram",
+        "textIcon": ""
+      },
+      {
+        "id": "nhom_thong_bao",
+        "label": "Nhóm thông báo",
+        "url": "https://zalo.me/g/c8gllkhmhxhkzhzrdcg8",
+        "iconClass": "",
+        "circleClass": "s-zalo-group",
+        "textIcon": "Zalo"
+      },
+      {
+        "id": "zalo_cua_toi",
+        "label": "Zalo của tôi",
+        "url": "https://Zalo.me/0904920835",
+        "iconClass": "",
+        "circleClass": "s-zalo-me",
+        "textIcon": "Zalo"
+      }
+    ]
+  },
+  "music": {
+    "title": "Nhạc trang chủ",
+    "src": ""
+  },
+  "items": [
+    {
+      "id": "lq",
+      "name": "Menu Liên Quân",
+      "keywords": ["lien quan", "lq", "aov", "moba"],
+      "url": "https://bokoten09.github.io/menu-li-n-qu-n/",
+      "image": "",
+      "icon": "fa-gamepad",
+      "gradient": "linear-gradient(135deg, #0984e3, #00cec9)"
+    },
+    {
+      "id": "ff",
+      "name": "Menu Free Fire",
+      "keywords": ["free fire", "ff", "sinh ton"],
+      "url": "https://bokoten09.github.io/menu-free-fire/",
+      "image": "",
+      "icon": "fa-fire",
+      "gradient": "linear-gradient(135deg, #ff7675, #d63031)"
+    },
+    {
+      "id": "fc",
+      "name": "FC Mobile",
+      "keywords": ["fc mobile", "fc", "fifa", "bong da"],
+      "url": "https://bokoten09.github.io/fc-mobile/",
+      "image": "",
+      "icon": "fa-futbol",
+      "gradient": "linear-gradient(135deg, #00b894, #00897b)"
+    },
+    {
+      "id": "pubg",
+      "name": "Menu PUBG Mobile",
+      "keywords": ["pubg", "pubg mobile", "ban sung"],
+      "url": "https://bokoten09.github.io/menu-pubg/",
+      "image": "",
+      "icon": "fa-crosshairs",
+      "gradient": "linear-gradient(135deg, #f39c12, #d35400)"
+    },
+    {
+      "id": "play",
+      "name": "Menu Play Together",
+      "keywords": ["play together", "play", "pt"],
+      "url": "https://bokoten09.github.io/menu-play-together/",
+      "image": "",
+      "icon": "fa-earth-americas",
+      "gradient": "linear-gradient(135deg, #00cec9, #0984e3)"
+    },
+    {
+      "id": "tocchien",
+      "name": "Menu Tốc Chiến (LMHT)",
+      "keywords": ["toc chien", "lmht", "wild rift", "lol"],
+      "url": "https://bokoten09.github.io/menu-t-c-chi-n-LMHT-/",
+      "image": "",
+      "icon": "fa-shield-halved",
+      "gradient": "linear-gradient(135deg, #2980b9, #0288d1)"
+    },
+    {
+      "id": "zingspeed",
+      "name": "Menu ZingSpeed Mobile",
+      "keywords": ["zingspeed", "zing speed", "dua xe", "zs"],
+      "url": "https://bokoten09.github.io/menu-zing-speed/",
+      "image": "",
+      "icon": "fa-gauge-high",
+      "gradient": "linear-gradient(135deg, #e17055, #d63031)"
+    },
+    {
+      "id": "roblox",
+      "name": "Menu Roblox",
+      "keywords": ["roblox", "rblx", "script"],
+      "url": "https://bokoten09.github.io/menu-roblox/",
+      "image": "",
+      "icon": "fa-cube",
+      "gradient": "linear-gradient(135deg, #00b894, #0984e3)"
+    },
+    {
+      "id": "deltaforce",
+      "name": "Menu Delta Force",
+      "keywords": ["delta force", "delta", "deta", "fps"],
+      "url": "https://bokoten09.github.io/menu-deta-force/",
+      "image": "",
+      "icon": "fa-crosshairs",
+      "gradient": "linear-gradient(135deg, #20bf6b, #0fb9b1)"
+    },
+    {
+      "id": "proxydeck",
+      "name": "ProxyDeck",
+      "keywords": ["proxydeck", "proxy", "deck"],
+      "url": "https://bokoten09.github.io/proxydeck/",
+      "image": "",
+      "icon": "fa-bolt",
+      "gradient": "linear-gradient(135deg, #9b59ff, #6c5ce7)"
+    }
+  ]
+}
