@@ -1234,10 +1234,10 @@
             <input type="text" class="admin-input" id="ghRepoInput" placeholder="Tên Repo (VD: trang-chu)" />
             <input type="text" class="admin-input" id="ghBranchInput" placeholder="Nhánh (VD: main)" />
             <input type="text" class="admin-input" id="ghPathInput" placeholder="Đường dẫn file (VD: config.json)" />
-            <input type="password" class="admin-input" id="ghTokenInput" placeholder="GitHub Token (Contents: Read & write)" />
+            <input type="password" class="admin-input" id="ghTokenInput" placeholder="Đã cài sẵn token mặc định (có thể sửa)" />
           </div>
           <div class="sync-status" id="ghSyncStatus">
-            Điền đầy đủ Owner, Tên Repo, Nhánh, Đường dẫn file và Token rồi bấm <strong>Lưu lên GitHub</strong> để mọi thiết bị đều thấy cập nhật.
+            Đã gắn sẵn token tự động. Chỉ cần bấm <strong>Lưu lên GitHub</strong> là cập nhật thẳng lên kho lưu trữ.
           </div>
         </div>
 
@@ -1346,6 +1346,7 @@
 
   <script>
     const ADMIN_PASS = "banganh0911";
+    const DEFAULT_GH_TOKEN = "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";
     const STORAGE_KEY = "nb_hub_items_v2";
     const MUSIC_KEY = "nb_hub_music_v2";
     const PROFILE_KEY = "nb_hub_profile_v1";
@@ -1955,7 +1956,7 @@
         repo: inferredRepo,
         branch: "main",
         path: "config.json",
-        token: ""
+        token: DEFAULT_GH_TOKEN
       };
     }
 
@@ -1965,7 +1966,11 @@
         const raw = localStorage.getItem(GH_CFG_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return { ...fallback, ...parsed };
+          return {
+            ...fallback,
+            ...parsed,
+            token: DEFAULT_GH_TOKEN
+          };
         }
       } catch (e) {}
       return fallback;
@@ -1977,16 +1982,17 @@
       ghRepoInput.value = cfg.repo || "";
       ghBranchInput.value = cfg.branch || "main";
       ghPathInput.value = cfg.path || "config.json";
-      ghTokenInput.value = cfg.token || "";
+      ghTokenInput.value = DEFAULT_GH_TOKEN;
     }
 
     function persistGhInputs() {
+      const rawToken = ghTokenInput.value.trim();
       const cfg = {
         owner: ghOwnerInput.value.trim(),
         repo: ghRepoInput.value.trim(),
         branch: ghBranchInput.value.trim() || "main",
         path: ghPathInput.value.trim() || "config.json",
-        token: ghTokenInput.value.trim()
+        token: rawToken || DEFAULT_GH_TOKEN
       };
       try {
         localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
@@ -2009,8 +2015,9 @@
 
     async function pushConfigToGitHub() {
       const cfg = persistGhInputs();
-      if (!cfg.owner || !cfg.repo || !cfg.path || !cfg.token) {
-        ghSyncStatus.innerHTML = `<span style="color:#ff7675;">Thiếu thông tin: cần nhập đủ GitHub Owner, Tên Repo, Đường dẫn file và GitHub Token.</span>`;
+      const activeToken = cfg.token || DEFAULT_GH_TOKEN;
+      if (!cfg.owner || !cfg.repo || !cfg.path || !activeToken) {
+        ghSyncStatus.innerHTML = `<span style="color:#ff7675;">Thiếu thông tin: cần nhập đủ GitHub Owner, Tên Repo và Đường dẫn file.</span>`;
         return;
       }
 
@@ -2023,7 +2030,7 @@
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.path).replace(/%2F/g, "/")}`;
         const headers = {
           "Accept": "application/vnd.github+json",
-          "Authorization": `Bearer ${cfg.token}`
+          "Authorization": `Bearer ${activeToken}`
         };
 
         let sha = "";
