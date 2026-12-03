@@ -1648,7 +1648,7 @@
           ${renderBannerVisual(item)}
           <div class="game-footer">
             <h3 class="game-name">${item.name}</h3>
-            <a href="${item.url}" class="btn-access">
+            <a href="${item.url}" class="btn-access" target="_blank" rel="noopener noreferrer">
               <span>Truy Cập Ngay</span>
               <i class="fa-solid fa-chevron-right"></i>
             </a>
@@ -1691,7 +1691,7 @@
           : `<i class="fa-solid ${entry.item.icon || 'fa-gamepad'}"></i>`;
 
         return `
-          <a href="${entry.item.url}" class="suggest-item" data-index="${idx}">
+          <a href="${entry.item.url}" class="suggest-item" data-index="${idx}" target="_blank" rel="noopener noreferrer">
             <div class="suggest-left">
               <div class="suggest-icon" style="background: ${entry.item.gradient || 'linear-gradient(135deg, #8e44ad, #5f27cd)'};">
                 ${iconHtml}
@@ -1746,7 +1746,6 @@
       }
     });
 
-    // Nhạc trang chủ tự bật khi vào web
     const bgMusicPlayer = document.getElementById("bgMusicPlayer");
     const musicPill = document.getElementById("musicPill");
     const musicToggleBtn = document.getElementById("musicToggleBtn");
@@ -1881,7 +1880,6 @@
       tryAutoPlayMusic();
     });
 
-    // Mật khẩu, sửa thông tin & chỉnh sửa ảnh từng menu
     const openAdminModalBtn = document.getElementById("openAdminModalBtn");
     const passwordModal = document.getElementById("passwordModal");
     const adminPasswordInput = document.getElementById("adminPasswordInput");
@@ -2135,7 +2133,7 @@
 
     exportJsonBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(JSON.stringify({ profile: PROFILE, items: ITEMS }, null, 2));
+        await navigator.clipboard.writeText(JSON.stringify(ITEMS, null, 2));
         exportJsonBtn.textContent = "Đã copy JSON!";
         setTimeout(() => { exportJsonBtn.textContent = "Copy JSON"; }, 1500);
       } catch (e) {}
