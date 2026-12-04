@@ -1215,7 +1215,7 @@
         <div class="admin-top">
           <h3><i class="fa-solid fa-shield-halved"></i> Mục quản lí</h3>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="admin-btn" id="pushGitHubBtn">Lưu lên GitHub</button>
+            <button type="button" class="admin-btn" id="syncCloudBtn">Lưu đồng bộ (Mọi máy)</button>
             <button type="button" class="admin-btn secondary" id="exportJsonBtn">Copy JSON</button>
             <button type="button" class="admin-btn secondary" id="resetDefaultBtn">Khôi phục gốc</button>
             <button type="button" class="admin-btn secondary" id="lockAdminBtn">Khoá lại</button>
@@ -1225,19 +1225,16 @@
         <div class="admin-sub-box">
           <div class="admin-sub-title">
             <div class="admin-sub-title-left">
-              <i class="fa-brands fa-github" style="color: var(--accent-cyan);"></i>
-              <span>Đồng bộ trực tiếp config.json lên GitHub</span>
+              <i class="fa-solid fa-cloud-arrow-up" style="color: var(--accent-cyan);"></i>
+              <span>Đồng bộ dữ liệu qua Firebase Realtime Database</span>
             </div>
           </div>
           <div class="info-edit-grid">
-            <input type="text" class="admin-input" id="ghOwnerInput" placeholder="GitHub Owner (VD: bokoten09)" />
-            <input type="text" class="admin-input" id="ghRepoInput" placeholder="Tên Repo (VD: trang-chu)" />
-            <input type="text" class="admin-input" id="ghBranchInput" placeholder="Nhánh (VD: main)" />
-            <input type="text" class="admin-input" id="ghPathInput" placeholder="Đường dẫn file (VD: config.json)" />
-            <input type="password" class="admin-input" id="ghTokenInput" placeholder="Đã cài sẵn token mặc định (có thể sửa)" />
+            <input type="text" class="admin-input" id="fbDbUrlInput" placeholder="Firebase DB URL (https://...-rtdb...firebaseio.com)" />
+            <input type="text" class="admin-input" id="fbNodeInput" placeholder="Nhánh dữ liệu (VD: hubConfig)" />
           </div>
-          <div class="sync-status" id="ghSyncStatus">
-            Đã gắn sẵn token tự động. Chỉ cần bấm <strong>Lưu lên GitHub</strong> là cập nhật thẳng lên kho lưu trữ.
+          <div class="sync-status" id="fbSyncStatus">
+            Khi thêm, sửa hoặc xoá menu/link trên điện thoại, bấm <strong>Lưu đồng bộ (Mọi máy)</strong> để các thiết bị khác thấy ngay.
           </div>
         </div>
 
@@ -1346,11 +1343,13 @@
 
   <script>
     const ADMIN_PASS = "banganh0911";
-    const DEFAULT_GH_TOKEN = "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";
+    const FIREBASE_DB_URL = "https://web-trang-chu-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_NODE = "hubConfig";
+
     const STORAGE_KEY = "nb_hub_items_v2";
     const MUSIC_KEY = "nb_hub_music_v2";
     const PROFILE_KEY = "nb_hub_profile_v1";
-    const GH_CFG_KEY = "nb_hub_gh_cfg_v1";
+    const FB_CFG_KEY = "nb_hub_fb_cfg_v1";
 
     const DEFAULT_PROFILE = {
       brandName: "Nguyen Bang",
@@ -1938,199 +1937,145 @@
       tryAutoPlayMusic();
     });
 
-    const ghOwnerInput = document.getElementById("ghOwnerInput");
-    const ghRepoInput = document.getElementById("ghRepoInput");
-    const ghBranchInput = document.getElementById("ghBranchInput");
-    const ghPathInput = document.getElementById("ghPathInput");
-    const ghTokenInput = document.getElementById("ghTokenInput");
-    const ghSyncStatus = document.getElementById("ghSyncStatus");
-    const pushGitHubBtn = document.getElementById("pushGitHubBtn");
+    const fbDbUrlInput = document.getElementById("fbDbUrlInput");
+    const fbNodeInput = document.getElementById("fbNodeInput");
+    const fbSyncStatus = document.getElementById("fbSyncStatus");
+    const syncCloudBtn = document.getElementById("syncCloudBtn");
 
-    function getDefaultGhConfig() {
-      const hostParts = window.location.hostname.split(".");
-      const inferredOwner = hostParts.length >= 3 && hostParts[1] === "github" ? hostParts[0] : "bokoten09";
-      const pathSegments = window.location.pathname.split("/").filter(Boolean);
-      const inferredRepo = hostParts[1] === "github" && pathSegments.length > 0 ? pathSegments[0] : "trang-chu";
-      return {
-        owner: inferredOwner,
-        repo: inferredRepo,
-        branch: "main",
-        path: "config.json",
-        token: DEFAULT_GH_TOKEN
+    function loadFbConfig() {
+      const fallback = {
+        dbUrl: FIREBASE_DB_URL,
+        node: FIREBASE_NODE
       };
-    }
-
-    function loadGhConfig() {
-      const fallback = getDefaultGhConfig();
       try {
-        const raw = localStorage.getItem(GH_CFG_KEY);
+        const raw = localStorage.getItem(FB_CFG_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
-            ...fallback,
-            ...parsed,
-            token: DEFAULT_GH_TOKEN
+            dbUrl: (parsed && parsed.dbUrl && !parsed.dbUrl.includes("YOUR_PROJECT_ID")) ? parsed.dbUrl : fallback.dbUrl,
+            node: (parsed && parsed.node) ? parsed.node : fallback.node
           };
         }
       } catch (e) {}
       return fallback;
     }
 
-    function populateGhInputs() {
-      const cfg = loadGhConfig();
-      ghOwnerInput.value = cfg.owner || "";
-      ghRepoInput.value = cfg.repo || "";
-      ghBranchInput.value = cfg.branch || "main";
-      ghPathInput.value = cfg.path || "config.json";
-      ghTokenInput.value = DEFAULT_GH_TOKEN;
-    }
-
-    function persistGhInputs() {
-      const rawToken = ghTokenInput.value.trim();
+    function persistFbInputs() {
       const cfg = {
-        owner: ghOwnerInput.value.trim(),
-        repo: ghRepoInput.value.trim(),
-        branch: ghBranchInput.value.trim() || "main",
-        path: ghPathInput.value.trim() || "config.json",
-        token: rawToken || DEFAULT_GH_TOKEN
+        dbUrl: fbDbUrlInput.value.trim().replace(/\/+$/, ""),
+        node: (fbNodeInput.value.trim() || "hubConfig").replace(/^\/+|\/+$/g, "")
       };
       try {
-        localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+        localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
       } catch (e) {}
       return cfg;
     }
 
-    [ghOwnerInput, ghRepoInput, ghBranchInput, ghPathInput, ghTokenInput].forEach(el => {
-      el.addEventListener("change", persistGhInputs);
-    });
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = "";
-      for (let i = 0; i < bytes.length; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      return btoa(binary);
+    function populateFbInputs() {
+      const cfg = loadFbConfig();
+      fbDbUrlInput.value = cfg.dbUrl || "";
+      fbNodeInput.value = cfg.node || "hubConfig";
     }
 
-    async function pushConfigToGitHub() {
-      const cfg = persistGhInputs();
-      const activeToken = cfg.token || DEFAULT_GH_TOKEN;
-      if (!cfg.owner || !cfg.repo || !cfg.path || !activeToken) {
-        ghSyncStatus.innerHTML = `<span style="color:#ff7675;">Thiếu thông tin: cần nhập đủ GitHub Owner, Tên Repo và Đường dẫn file.</span>`;
+    [fbDbUrlInput, fbNodeInput].forEach(el => {
+      el.addEventListener("change", persistFbInputs);
+    });
+
+    function getFirebaseEndpoint(cfg) {
+      if (!cfg.dbUrl || cfg.dbUrl.includes("YOUR_PROJECT_ID")) return "";
+      const cleanNode = (cfg.node || "hubConfig").replace(/^\/+|\/+$/g, "");
+      return `${cfg.dbUrl.replace(/\/+$/, "")}/${cleanNode}.json`;
+    }
+
+    function applyRemoteData(data) {
+      if (!data || typeof data !== "object") return;
+
+      if (data.profile && typeof data.profile === "object") {
+        PROFILE = {
+          ...DEFAULT_PROFILE,
+          ...data.profile,
+          socials: Array.isArray(data.profile.socials) && data.profile.socials.length === 4
+            ? data.profile.socials
+            : cloneDefaultProfile().socials
+        };
+        saveProfile();
+        renderProfile();
+      }
+
+      if (Array.isArray(data.items) && data.items.length > 0) {
+        ITEMS = data.items;
+        saveItems();
+        renderGrid(ITEMS);
+      }
+
+      if (data.music && data.music.src) {
+        try {
+          localStorage.setItem(MUSIC_KEY, JSON.stringify(data.music));
+        } catch (e) {}
+        if (!musicTitleInput.value) musicTitleInput.value = data.music.title || "";
+        if (!musicUrlInput.value && !String(data.music.src).startsWith("data:")) {
+          musicUrlInput.value = data.music.src;
+        }
+        applyMusicConfig(data.music, true);
+      }
+
+      if (adminPanel.classList.contains("open")) {
+        renderProfileEditor();
+        renderAdminList();
+      }
+    }
+
+    async function pushToFirebase() {
+      const cfg = persistFbInputs();
+      const endpoint = getFirebaseEndpoint(cfg);
+      if (!endpoint) {
+        fbSyncStatus.innerHTML = `<span style="color:#ff7675;">Chưa cấu hình Firebase DB URL hợp lệ. Hãy dán URL Realtime Database vào ô đầu tiên.</span>`;
         return;
       }
 
-      pushGitHubBtn.disabled = true;
-      const oldText = pushGitHubBtn.textContent;
-      pushGitHubBtn.textContent = "Đang lưu...";
-      ghSyncStatus.textContent = "Đang kiểm tra file trên GitHub...";
+      syncCloudBtn.disabled = true;
+      const oldText = syncCloudBtn.textContent;
+      syncCloudBtn.textContent = "Đang lưu...";
+      fbSyncStatus.textContent = "Đang đồng bộ dữ liệu lên Firebase...";
 
       try {
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.path).replace(/%2F/g, "/")}`;
-        const headers = {
-          "Accept": "application/vnd.github+json",
-          "Authorization": `Bearer ${activeToken}`
-        };
-
-        let sha = "";
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
-        if (getRes.ok) {
-          const getData = await getRes.json();
-          sha = getData.sha || "";
-        } else if (getRes.status !== 404) {
-          const errJson = await getRes.json().catch(() => ({}));
-          throw new Error(errJson.message || `Lỗi đọc file (${getRes.status})`);
-        }
-
-        const jsonContent = JSON.stringify(buildFullConfigObject(), null, 2) + "\n";
-        const bodyPayload = {
-          message: "Update config.json from admin panel",
-          content: utf8ToBase64(jsonContent),
-          branch: cfg.branch
-        };
-        if (sha) {
-          bodyPayload.sha = sha;
-        }
-
-        const putRes = await fetch(apiUrl, {
+        const res = await fetch(endpoint, {
           method: "PUT",
           headers: {
-            ...headers,
             "Content-Type": "application/json"
           },
-          body: JSON.stringify(bodyPayload)
+          body: JSON.stringify(buildFullConfigObject())
         });
 
-        const putData = await putRes.json().catch(() => ({}));
-        if (!putRes.ok) {
-          throw new Error(putData.message || `Lỗi ghi file (${putRes.status})`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
         }
 
-        ghSyncStatus.innerHTML = `<span style="color:#55efc4;">Đã lưu thành công lên ${cfg.owner}/${cfg.repo} (${cfg.branch}/${cfg.path})! Mọi thiết bị tải lại trang sẽ thấy ngay.</span>`;
-        pushGitHubBtn.textContent = "Đã lưu GitHub!";
-        setTimeout(() => { pushGitHubBtn.textContent = oldText; }, 1600);
+        fbSyncStatus.innerHTML = `<span style="color:#55efc4;">Đã lưu đồng bộ thành công! Các thiết bị khác tải lại trang sẽ thấy ngay.</span>`;
+        syncCloudBtn.textContent = "Đã lưu!";
+        setTimeout(() => { syncCloudBtn.textContent = oldText; }, 1500);
       } catch (err) {
-        ghSyncStatus.innerHTML = `<span style="color:#ff7675;">Lỗi lưu GitHub: ${err.message || "Không thể kết nối"}</span>`;
-        pushGitHubBtn.textContent = oldText;
+        fbSyncStatus.innerHTML = `<span style="color:#ff7675;">Lỗi đồng bộ Firebase: ${err.message || "Không thể kết nối"}</span>`;
+        syncCloudBtn.textContent = oldText;
       } finally {
-        pushGitHubBtn.disabled = false;
+        syncCloudBtn.disabled = false;
       }
     }
 
-    pushGitHubBtn.addEventListener("click", pushConfigToGitHub);
+    syncCloudBtn.addEventListener("click", pushToFirebase);
 
-    async function syncFromRemoteConfig() {
-      const cfg = loadGhConfig();
-      const candidates = [];
-      if (cfg.owner && cfg.repo) {
-        candidates.push(`https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch || "main"}/${cfg.path || "config.json"}?t=${Date.now()}`);
-      }
-      candidates.push(`./config.json?t=${Date.now()}`);
+    async function syncFromCloud() {
+      const endpoint = getFirebaseEndpoint(loadFbConfig());
+      if (!endpoint) return;
 
-      for (const url of candidates) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) continue;
-          const data = await res.json();
-          if (!data || typeof data !== "object") continue;
-
-          if (data.profile && typeof data.profile === "object") {
-            PROFILE = {
-              ...DEFAULT_PROFILE,
-              ...data.profile,
-              socials: Array.isArray(data.profile.socials) && data.profile.socials.length === 4
-                ? data.profile.socials
-                : cloneDefaultProfile().socials
-            };
-            saveProfile();
-            renderProfile();
-          }
-
-          if (Array.isArray(data.items) && data.items.length > 0) {
-            ITEMS = data.items;
-            saveItems();
-            renderGrid(ITEMS);
-          }
-
-          if (data.music && data.music.src) {
-            try {
-              localStorage.setItem(MUSIC_KEY, JSON.stringify(data.music));
-            } catch (e) {}
-            if (!musicTitleInput.value) musicTitleInput.value = data.music.title || "";
-            if (!musicUrlInput.value && !String(data.music.src).startsWith("data:")) {
-              musicUrlInput.value = data.music.src;
-            }
-            applyMusicConfig(data.music, true);
-          }
-
-          if (adminPanel.classList.contains("open")) {
-            renderProfileEditor();
-            renderAdminList();
-          }
-          return;
-        } catch (e) {}
-      }
+      try {
+        const res = await fetch(`${endpoint}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          applyRemoteData(data);
+        }
+      } catch (e) {}
     }
 
     const openAdminModalBtn = document.getElementById("openAdminModalBtn");
@@ -2321,7 +2266,7 @@
       if (entered === ADMIN_PASS) {
         closePasswordModal();
         adminPanel.classList.add("open");
-        populateGhInputs();
+        populateFbInputs();
         renderProfileEditor();
         renderAdminList();
         adminPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2430,11 +2375,11 @@
       }
     });
 
-    populateGhInputs();
+    populateFbInputs();
     renderProfile();
     loadMusicConfig();
     renderGrid(ITEMS);
-    syncFromRemoteConfig();
+    syncFromCloud();
   </script>
 </body>
 </html>
