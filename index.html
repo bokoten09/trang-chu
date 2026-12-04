@@ -63,7 +63,7 @@
       padding: 22px 16px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
       flex-shrink: 0;
       z-index: 200;
       transition: transform 0.28s ease;
@@ -126,6 +126,42 @@
       width: 18px;
       text-align: center;
       color: #c58cff;
+    }
+
+    .side-tier1-wrap {
+      border-top: 1px solid rgba(155, 89, 255, 0.18);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .side-tier1-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      padding: 0 10px 4px;
+    }
+
+    .side-tier1-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dcd5f5;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .side-tier1-item:hover,
+    .side-tier1-item.active {
+      background: rgba(155, 89, 255, 0.22);
+      color: #ffffff;
     }
 
     .main-content {
@@ -528,7 +564,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
     .section-title {
@@ -543,6 +581,33 @@
 
     .section-title i {
       color: var(--accent-purple);
+    }
+
+    .section-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-cat-btn {
+      background: rgba(155, 89, 255, 0.18);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .back-cat-btn:hover {
+      background: rgba(0, 210, 255, 0.2);
+      border-color: var(--accent-cyan);
     }
 
     .result-count {
@@ -657,11 +722,61 @@
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
       transition: filter 0.2s ease;
     }
 
     .btn-access:hover {
       filter: brightness(1.15);
+    }
+
+    .games-grid.sub-compact-grid {
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .games-grid.sub-compact-grid .game-card {
+      border-radius: 11px;
+    }
+
+    .games-grid.sub-compact-grid .game-banner {
+      height: auto;
+      aspect-ratio: 1 / 1;
+      padding: 8px;
+      gap: 4px;
+    }
+
+    .games-grid.sub-compact-grid .game-banner i {
+      font-size: 20px;
+    }
+
+    .games-grid.sub-compact-grid .game-code-pill {
+      font-size: 9px;
+      padding: 2px 6px;
+    }
+
+    .games-grid.sub-compact-grid .game-footer {
+      padding: 7px 8px 8px;
+      gap: 6px;
+    }
+
+    .games-grid.sub-compact-grid .game-name {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .games-grid.sub-compact-grid .btn-access {
+      padding: 5px 7px;
+      font-size: 10.5px;
+      border-radius: 6px;
+      gap: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .games-grid.sub-compact-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
     }
 
     .admin-panel {
@@ -1119,19 +1234,24 @@
       </div>
 
       <nav class="side-nav">
-        <a href="#top" class="side-link active">
+        <a href="#top" class="side-link active" id="sideHomeLink">
           <i class="fa-solid fa-house"></i>
           <span>Trang Chủ</span>
         </a>
-        <a href="#danh-sach-game" class="side-link">
+        <a href="#danh-sach-game" class="side-link" id="sideMenuLink">
           <i class="fa-solid fa-gamepad"></i>
           <span>Menu Game</span>
         </a>
-        <a href="#lien-he" class="side-link">
+        <a href="#lien-he" class="side-link" id="sideContactLink">
           <i class="fa-solid fa-envelope"></i>
           <span>Liên Hệ</span>
         </a>
       </nav>
+
+      <div class="side-tier1-wrap">
+        <span class="side-tier1-label">Danh mục tầng 1</span>
+        <div id="sideTier1List"></div>
+      </div>
     </aside>
 
     <div class="main-content" id="top">
@@ -1189,7 +1309,7 @@
         <div class="hero-text">
           <div class="hero-script js-brand-title">Nguyen Bang</div>
           <p class="hero-subtitle" id="displayHeroSubtitle">Menu Game Đỉnh Cao - Trải Nghiệm Mượt Mà</p>
-          <a href="#danh-sach-game" class="btn-explore">
+          <a href="#danh-sach-game" class="btn-explore" id="heroExploreBtn">
             <span>Khám Phá Ngay</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -1203,9 +1323,15 @@
         <div class="section-header">
           <h2 class="section-title">
             <i class="fa-solid fa-gamepad"></i>
-            <span>Danh Sách Game</span>
+            <span id="sectionHeadingText">Danh Sách</span>
           </h2>
-          <span class="result-count" id="resultCount">10 mục</span>
+          <div class="section-right">
+            <button type="button" class="back-cat-btn" id="backToCategoriesBtn" style="display: none;">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Tầng 1</span>
+            </button>
+            <span class="result-count" id="resultCount">3 mục</span>
+          </div>
         </div>
 
         <div class="games-grid" id="gamesGrid"></div>
@@ -1236,6 +1362,24 @@
           <div class="sync-status" id="fbSyncStatus">
             Khi thêm, sửa hoặc xoá menu/link trên điện thoại, bấm <strong>Lưu đồng bộ (Mọi máy)</strong> để các thiết bị khác thấy ngay.
           </div>
+        </div>
+
+        <div class="admin-sub-box">
+          <div class="admin-sub-title">
+            <div class="admin-sub-title-left">
+              <i class="fa-solid fa-folder-tree" style="color: var(--accent-cyan);"></i>
+              <span>Tầng 1: Thêm, sửa &amp; xoá mục chính</span>
+            </div>
+            <button type="button" class="admin-btn small secondary" id="resetCatBtn">Khôi phục mặc định</button>
+          </div>
+
+          <form class="admin-form" id="addTier1Form">
+            <input type="text" class="admin-input" id="newTier1Name" placeholder="Tên mục tầng 1 (VD: Tool, Hack...)" required />
+            <input type="text" class="admin-input" id="newTier1Image" placeholder="Link ảnh tầng 1 (tuỳ chọn)" />
+            <button type="submit" class="admin-btn">+ Thêm mục tầng 1</button>
+          </form>
+
+          <div class="admin-list" id="adminCategoryList"></div>
         </div>
 
         <div class="admin-sub-box">
@@ -1291,16 +1435,21 @@
           <div class="admin-sub-title">
             <div class="admin-sub-title-left">
               <i class="fa-solid fa-images" style="color: var(--accent-pink);"></i>
-              <span>Thêm menu &amp; chỉnh sửa ảnh từng menu</span>
+              <span>Tầng 2: Chọn mục tầng 1 để xem &amp; sửa riêng</span>
             </div>
           </div>
 
+          <div class="info-edit-grid">
+            <select class="admin-input" id="tier2TargetSelect"></select>
+          </div>
+
           <form class="admin-form" id="addItemForm">
-            <input type="text" class="admin-input" id="newName" placeholder="Tên menu game" required />
+            <input type="text" class="admin-input" id="newName" placeholder="Tên mục con (VD: Menu ... hoặc App ...)" required />
+            <select class="admin-input" id="newGroup"></select>
             <input type="url" class="admin-input" id="newUrl" placeholder="Link trang (https://...)" required />
             <input type="text" class="admin-input" id="newImage" placeholder="Link ảnh (tuỳ chọn)" />
             <input type="text" class="admin-input" id="newKeywords" placeholder="Từ khoá gợi ý" />
-            <button type="submit" class="admin-btn">+ Thêm vào danh sách</button>
+            <button type="submit" class="admin-btn">+ Thêm vào mục đang chọn</button>
           </form>
 
           <div class="admin-list" id="adminItemList"></div>
@@ -1347,9 +1496,40 @@
     const FIREBASE_NODE = "hubConfig";
 
     const STORAGE_KEY = "nb_hub_items_v3";
+    const CAT_KEY = "nb_hub_cats_v3";
     const MUSIC_KEY = "nb_hub_music_v3";
     const PROFILE_KEY = "nb_hub_profile_v3";
     const FB_CFG_KEY = "nb_hub_fb_cfg_v3";
+
+    const DEFAULT_CATEGORIES = [
+      {
+        id: "all",
+        name: "Tất cả",
+        tag: "ALL",
+        keywords: ["tat ca", "all", "toan bo"],
+        image: "",
+        icon: "fa-layer-group",
+        gradient: "linear-gradient(135deg, #9b59ff, #6c5ce7)"
+      },
+      {
+        id: "menu",
+        name: "Menu",
+        tag: "MENU",
+        keywords: ["menu", "game", "danh sach menu"],
+        image: "",
+        icon: "fa-gamepad",
+        gradient: "linear-gradient(135deg, #0984e3, #00cec9)"
+      },
+      {
+        id: "app",
+        name: "App",
+        tag: "APP",
+        keywords: ["app", "ung dung", "cong cu"],
+        image: "",
+        icon: "fa-mobile-screen-button",
+        gradient: "linear-gradient(135deg, #ff7675, #d63031)"
+      }
+    ];
 
     const DEFAULT_PROFILE = {
       brandName: "Nguyen Bang",
@@ -1396,6 +1576,7 @@
     const DEFAULT_ITEMS = [
       {
         id: "lq",
+        group: "menu",
         name: "Menu Liên Quân",
         keywords: ["lien quan", "lq", "aov", "moba"],
         url: "https://bokoten09.github.io/menu-li-n-qu-n/",
@@ -1405,6 +1586,7 @@
       },
       {
         id: "ff",
+        group: "menu",
         name: "Menu Free Fire",
         keywords: ["free fire", "ff", "sinh ton"],
         url: "https://bokoten09.github.io/menu-free-fire/",
@@ -1414,6 +1596,7 @@
       },
       {
         id: "fc",
+        group: "menu",
         name: "FC Mobile",
         keywords: ["fc mobile", "fc", "fifa", "bong da"],
         url: "https://bokoten09.github.io/fc-mobile/",
@@ -1423,6 +1606,7 @@
       },
       {
         id: "pubg",
+        group: "menu",
         name: "Menu PUBG Mobile",
         keywords: ["pubg", "pubg mobile", "ban sung"],
         url: "https://bokoten09.github.io/menu-pubg/",
@@ -1432,6 +1616,7 @@
       },
       {
         id: "play",
+        group: "menu",
         name: "Menu Play Together",
         keywords: ["play together", "play", "pt"],
         url: "https://bokoten09.github.io/menu-play-together/",
@@ -1441,6 +1626,7 @@
       },
       {
         id: "tocchien",
+        group: "menu",
         name: "Menu Tốc Chiến (LMHT)",
         keywords: ["toc chien", "lmht", "wild rift", "lol"],
         url: "https://bokoten09.github.io/menu-t-c-chi-n-LMHT-/",
@@ -1450,6 +1636,7 @@
       },
       {
         id: "zingspeed",
+        group: "menu",
         name: "Menu ZingSpeed Mobile",
         keywords: ["zingspeed", "zing speed", "dua xe", "zs"],
         url: "https://bokoten09.github.io/menu-zing-speed/",
@@ -1459,6 +1646,7 @@
       },
       {
         id: "roblox",
+        group: "menu",
         name: "Menu Roblox",
         keywords: ["roblox", "rblx", "script"],
         url: "https://bokoten09.github.io/menu-roblox/",
@@ -1468,6 +1656,7 @@
       },
       {
         id: "deltaforce",
+        group: "menu",
         name: "Menu Delta Force",
         keywords: ["delta force", "delta", "deta", "fps"],
         url: "https://bokoten09.github.io/menu-deta-force/",
@@ -1477,14 +1666,60 @@
       },
       {
         id: "proxydeck",
+        group: "menu",
         name: "ProxyDeck",
-        keywords: ["proxydeck", "proxy", "deck"],
+        keywords: ["proxydeck", "proxy", "deck", "menu"],
         url: "https://bokoten09.github.io/proxydeck/",
         image: "",
         icon: "fa-bolt",
         gradient: "linear-gradient(135deg, #9b59ff, #6c5ce7)"
       }
     ];
+
+    function getSelectableTier1Categories() {
+      return CATEGORIES.filter(c => c.id !== "all");
+    }
+
+    function resolveValidGroup(rawGroup) {
+      const selectable = getSelectableTier1Categories();
+      if (!selectable.length) return "menu";
+      if (selectable.some(c => c.id === rawGroup)) return rawGroup;
+      const menuCat = selectable.find(c => c.id === "menu");
+      return menuCat ? menuCat.id : selectable[0].id;
+    }
+
+    function inferGroup(item) {
+      const candidate = item && item.group ? String(item.group) : "";
+      if (candidate && candidate !== "all") return resolveValidGroup(candidate);
+      const n = String((item && item.name) || "").toLowerCase();
+      if (n.startsWith("app") && CATEGORIES.some(c => c.id === "app")) return "app";
+      return resolveValidGroup("menu");
+    }
+
+    function cloneDefaultCategories() {
+      return DEFAULT_CATEGORIES.map(c => ({ ...c }));
+    }
+
+    function loadCategories() {
+      try {
+        const raw = localStorage.getItem(CAT_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((c, idx) => ({
+              id: c.id || ("tier1_" + idx),
+              name: c.name || ("Mục " + (idx + 1)),
+              tag: c.tag || String(c.name || "MUC").slice(0, 6).toUpperCase(),
+              keywords: Array.isArray(c.keywords) ? c.keywords : [normalizeText(c.name || "")],
+              image: c.image || "",
+              icon: c.icon || "fa-folder",
+              gradient: c.gradient || "linear-gradient(135deg, #9b59ff, #5f27cd)"
+            }));
+          }
+        }
+      } catch (e) {}
+      return cloneDefaultCategories();
+    }
 
     function cloneDefaultProfile() {
       return {
@@ -1517,15 +1752,37 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(it => ({ ...it, group: inferGroup(it) }));
+          }
         }
       } catch (e) {}
       return DEFAULT_ITEMS.map(item => ({ ...item }));
     }
 
+    let CATEGORIES = loadCategories();
     let PROFILE = loadProfile();
     let ITEMS = loadItems();
+    let activeCategory = null;
+    let adminSelectedTier1 = "";
     let pendingAvatarData = "";
+
+    function syncAdminTier1Selection() {
+      const selectable = getSelectableTier1Categories();
+      if (!selectable.length) {
+        adminSelectedTier1 = "";
+        return;
+      }
+      if (!selectable.some(c => c.id === adminSelectedTier1)) {
+        adminSelectedTier1 = selectable[0].id;
+      }
+    }
+
+    function saveCategories() {
+      try {
+        localStorage.setItem(CAT_KEY, JSON.stringify(CATEGORIES));
+      } catch (e) {}
+    }
 
     function saveProfile() {
       try {
@@ -1556,6 +1813,7 @@
 
       return {
         profile: PROFILE,
+        categories: CATEGORIES,
         music: {
           title: musicTitle,
           src: musicSrc
@@ -1566,6 +1824,29 @@
 
     const socialRowEl = document.getElementById("socialRow");
     const socialEditListEl = document.getElementById("socialEditList");
+    const sideTier1ListEl = document.getElementById("sideTier1List");
+
+    function renderSidebarTier1() {
+      sideTier1ListEl.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <div class="side-tier1-item ${isActive ? "active" : ""}" data-side-cat="${cat.id}">
+            <span><i class="fa-solid ${cat.icon || "fa-folder"}"></i> ${cat.name}</span>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.65;"></i>
+          </div>
+        `;
+      }).join("");
+
+      sideTier1ListEl.querySelectorAll("[data-side-cat]").forEach(el => {
+        el.addEventListener("click", () => {
+          const cid = el.getAttribute("data-side-cat");
+          openCategory(cid, true);
+          if (window.innerWidth <= 860) {
+            document.getElementById("sidebar").classList.remove("open");
+          }
+        });
+      });
+    }
 
     function renderProfile() {
       document.querySelectorAll(".js-brand-title").forEach(el => {
@@ -1660,8 +1941,15 @@
       return 0;
     }
 
+    function getItemsByCategory(catId) {
+      if (catId === "all") return ITEMS;
+      return ITEMS.filter(it => inferGroup(it) === catId);
+    }
+
     const gamesGrid = document.getElementById("gamesGrid");
     const resultCount = document.getElementById("resultCount");
+    const sectionHeadingText = document.getElementById("sectionHeadingText");
+    const backToCategoriesBtn = document.getElementById("backToCategoriesBtn");
     const searchInput = document.getElementById("searchInput");
     const clearSearch = document.getElementById("clearSearch");
     const suggestDropdown = document.getElementById("suggestDropdown");
@@ -1671,7 +1959,7 @@
     function renderBannerVisual(item) {
       const grad = item.gradient || "linear-gradient(135deg, #8e44ad, #5f27cd)";
       const icon = item.icon || "fa-gamepad";
-      const tag = (item.keywords && item.keywords[0]) || "menu";
+      const tag = item.tag || (item.keywords && item.keywords[0]) || "menu";
       if (item.image) {
         return `
           <div class="game-banner has-custom-img" style="background: ${grad};">
@@ -1689,12 +1977,63 @@
       `;
     }
 
-    function renderGrid(list) {
+    function renderCategoriesView() {
+      activeCategory = null;
+      renderSidebarTier1();
+      gamesGrid.classList.remove("sub-compact-grid");
+      sectionHeadingText.textContent = "Danh Sách";
+      backToCategoriesBtn.style.display = "none";
+      resultCount.textContent = `${CATEGORIES.length} mục`;
+
+      gamesGrid.innerHTML = CATEGORIES.map(cat => `
+        <article class="game-card">
+          ${renderBannerVisual(cat)}
+          <div class="game-footer">
+            <h3 class="game-name">${cat.name}</h3>
+            <button type="button" class="btn-access" data-open-cat="${cat.id}">
+              <span>Truy Cập Ngay</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      gamesGrid.querySelectorAll("[data-open-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.getAttribute("data-open-cat");
+          openCategory(cid, true);
+        });
+      });
+    }
+
+    function openCategory(catId, shouldScroll = false) {
+      const found = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+      if (!found) return;
+      activeCategory = found.id;
+      renderSidebarTier1();
+      gamesGrid.classList.add("sub-compact-grid");
+      sectionHeadingText.textContent = found.name;
+      backToCategoriesBtn.style.display = "inline-flex";
+      const list = getItemsByCategory(found.id);
+      renderGrid(list, true);
+      if (shouldScroll) {
+        document.getElementById("danh-sach-game").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    backToCategoriesBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearch.classList.remove("show");
+      renderCategoriesView();
+    });
+
+    function renderGrid(list, isCompact = false) {
+      gamesGrid.classList.toggle("sub-compact-grid", Boolean(isCompact));
       resultCount.textContent = `${list.length} mục`;
       if (list.length === 0) {
         gamesGrid.innerHTML = `
           <div style="grid-column: 1 / -1; background: #140d29; border: 1px solid rgba(155,89,255,0.25); border-radius: 14px; padding: 24px; text-align: center; color: #a69ec7;">
-            Không tìm thấy game khớp với từ khoá. Hãy thử gõ tên hoặc vài ký tự đầu.
+            Mục này hiện chưa có nội dung. Bạn có thể thêm ở Mục quản lí.
           </div>
         `;
         return;
@@ -1705,13 +2044,25 @@
           ${renderBannerVisual(item)}
           <div class="game-footer">
             <h3 class="game-name">${item.name}</h3>
-            <a href="${item.url}" class="btn-access" target="_blank" rel="noopener noreferrer">
+            <a href="${item.url || "#"}" class="btn-access" target="_blank" rel="noopener noreferrer">
               <span>Truy Cập Ngay</span>
               <i class="fa-solid fa-chevron-right"></i>
             </a>
           </div>
         </article>
       `).join("");
+    }
+
+    function refreshCurrentView() {
+      renderSidebarTier1();
+      const q = searchInput.value.trim();
+      if (q) {
+        updateSuggestions(q);
+      } else if (activeCategory) {
+        openCategory(activeCategory, false);
+      } else {
+        renderCategoriesView();
+      }
     }
 
     function updateSuggestions(query) {
@@ -1722,16 +2073,25 @@
         suggestDropdown.classList.remove("open");
         suggestDropdown.innerHTML = "";
         activeSuggestIndex = -1;
-        renderGrid(ITEMS);
+        if (activeCategory) {
+          openCategory(activeCategory, false);
+        } else {
+          renderCategoriesView();
+        }
         return;
       }
 
-      const ranked = ITEMS
+      const pool = activeCategory ? getItemsByCategory(activeCategory) : ITEMS;
+      const ranked = pool
         .map(item => ({ item, score: scoreItem(item, trimmed) }))
         .filter(entry => entry.score > 0)
         .sort((a, b) => b.score - a.score);
 
-      renderGrid(ranked.map(r => r.item));
+      sectionHeadingText.textContent = activeCategory
+        ? (CATEGORIES.find(c => c.id === activeCategory)?.name || "Danh Sách")
+        : "Kết Quả Tìm Kiếm";
+      backToCategoriesBtn.style.display = "inline-flex";
+      renderGrid(ranked.map(r => r.item), true);
 
       const topSuggestions = ranked.slice(0, 6);
       activeSuggestIndex = -1;
@@ -1748,7 +2108,7 @@
           : `<i class="fa-solid ${entry.item.icon || 'fa-gamepad'}"></i>`;
 
         return `
-          <a href="${entry.item.url}" class="suggest-item" data-index="${idx}" target="_blank" rel="noopener noreferrer">
+          <a href="${entry.item.url || "#"}" class="suggest-item" data-index="${idx}" target="_blank" rel="noopener noreferrer">
             <div class="suggest-left">
               <div class="suggest-icon" style="background: ${entry.item.gradient || 'linear-gradient(135deg, #8e44ad, #5f27cd)'};">
                 ${iconHtml}
@@ -1990,6 +2350,20 @@
     function applyRemoteData(data) {
       if (!data || typeof data !== "object") return;
 
+      if (Array.isArray(data.categories) && data.categories.length > 0) {
+        CATEGORIES = data.categories.map((c, idx) => ({
+          id: c.id || ("tier1_" + idx),
+          name: c.name || ("Mục " + (idx + 1)),
+          tag: c.tag || String(c.name || "MUC").slice(0, 6).toUpperCase(),
+          keywords: Array.isArray(c.keywords) ? c.keywords : [normalizeText(c.name || "")],
+          image: c.image || "",
+          icon: c.icon || "fa-folder",
+          gradient: c.gradient || "linear-gradient(135deg, #9b59ff, #5f27cd)"
+        }));
+        saveCategories();
+        syncAdminTier1Selection();
+      }
+
       if (data.profile && typeof data.profile === "object") {
         PROFILE = {
           ...DEFAULT_PROFILE,
@@ -2003,9 +2377,11 @@
       }
 
       if (Array.isArray(data.items) && data.items.length > 0) {
-        ITEMS = data.items;
+        ITEMS = data.items.map(it => ({ ...it, group: inferGroup(it) }));
         saveItems();
-        renderGrid(ITEMS);
+        refreshCurrentView();
+      } else {
+        refreshCurrentView();
       }
 
       if (data.music && data.music.src) {
@@ -2020,7 +2396,9 @@
       }
 
       if (adminPanel.classList.contains("open")) {
+        renderCategoryEditor();
         renderProfileEditor();
+        populateTier2Selectors();
         renderAdminList();
       }
     }
@@ -2086,16 +2464,22 @@
     const confirmPasswordBtn = document.getElementById("confirmPasswordBtn");
     const adminPanel = document.getElementById("adminPanel");
     const lockAdminBtn = document.getElementById("lockAdminBtn");
+    const addTier1Form = document.getElementById("addTier1Form");
+    const tier2TargetSelect = document.getElementById("tier2TargetSelect");
+    const newGroupSelect = document.getElementById("newGroup");
     const addItemForm = document.getElementById("addItemForm");
+    const adminCategoryList = document.getElementById("adminCategoryList");
     const adminItemList = document.getElementById("adminItemList");
     const exportJsonBtn = document.getElementById("exportJsonBtn");
     const resetDefaultBtn = document.getElementById("resetDefaultBtn");
+    const resetCatBtn = document.getElementById("resetCatBtn");
     const perItemImageInput = document.getElementById("perItemImageInput");
     const editAvatarFileInput = document.getElementById("editAvatarFileInput");
     const saveInfoBtn = document.getElementById("saveInfoBtn");
     const resetInfoBtn = document.getElementById("resetInfoBtn");
 
     let editingImageIndex = -1;
+    let editingCatIndex = -1;
 
     function openPasswordModal() {
       passwordError.textContent = "";
@@ -2128,6 +2512,186 @@
       };
       reader.readAsDataURL(file);
     }
+
+    function populateTier2Selectors() {
+      syncAdminTier1Selection();
+      const selectable = getSelectableTier1Categories();
+      const allTier1 = CATEGORIES;
+
+      tier2TargetSelect.innerHTML = allTier1.map(c =>
+        `<option value="${c.id}" ${c.id === adminSelectedTier1 ? "selected" : ""}>Xem & sửa mục thuộc: ${c.name}</option>`
+      ).join("");
+
+      newGroupSelect.innerHTML = selectable.map(c =>
+        `<option value="${c.id}" ${c.id === adminSelectedTier1 ? "selected" : ""}>Lưu vào: ${c.name}</option>`
+      ).join("");
+    }
+
+    tier2TargetSelect.addEventListener("change", () => {
+      adminSelectedTier1 = tier2TargetSelect.value;
+      if (adminSelectedTier1 && adminSelectedTier1 !== "all") {
+        newGroupSelect.value = adminSelectedTier1;
+      }
+      renderAdminList();
+    });
+
+    addTier1Form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("newTier1Name").value.trim();
+      const imgVal = document.getElementById("newTier1Image").value.trim();
+      if (!nameVal) return;
+
+      const norm = normalizeText(nameVal);
+      const newId = (norm.replace(/[^a-z0-9]+/g, "_") || "tier1") + "_" + Date.now();
+      const gradients = [
+        "linear-gradient(135deg, #00b894, #0984e3)",
+        "linear-gradient(135deg, #e056fd, #6c5ce7)",
+        "linear-gradient(135deg, #f39c12, #d63031)"
+      ];
+
+      CATEGORIES.push({
+        id: newId,
+        name: nameVal,
+        tag: nameVal.slice(0, 8).toUpperCase(),
+        keywords: [norm, nameVal.toLowerCase()],
+        image: imgVal,
+        icon: "fa-folder-open",
+        gradient: gradients[CATEGORIES.length % gradients.length]
+      });
+
+      adminSelectedTier1 = newId;
+      saveCategories();
+      refreshCurrentView();
+      renderCategoryEditor();
+      populateTier2Selectors();
+      renderAdminList();
+      addTier1Form.reset();
+    });
+
+    function renderCategoryEditor() {
+      adminCategoryList.innerHTML = CATEGORIES.map((cat, idx) => {
+        const thumbSrc = cat.image || PROFILE.avatar || "avatar.png";
+        const displayImgUrl = cat.image && !cat.image.startsWith("data:") ? cat.image : "";
+        return `
+          <div class="admin-row">
+            <div class="admin-row-left">
+              <img src="${thumbSrc}" alt="${cat.name}" class="admin-thumb" onerror="this.style.opacity='0.25'" />
+              <div class="admin-row-info">
+                <strong>Mục ${idx + 1}: ${cat.name}</strong>
+                <span>${cat.image ? (cat.image.startsWith("data:") ? "Ảnh tải lên" : cat.image) : "Chưa đặt ảnh riêng"}</span>
+              </div>
+            </div>
+            <div class="admin-row-actions">
+              <input type="text" class="img-url-mini" style="width:110px;" placeholder="Tên mục..." value="${cat.name || ""}" data-cat-name="${idx}" />
+              <input type="text" class="img-url-mini" style="width:125px;" placeholder="Link ảnh..." value="${displayImgUrl}" data-cat-img="${idx}" />
+              <button type="button" class="admin-btn small" data-cat-pick="${idx}">Chọn ảnh</button>
+              <button type="button" class="admin-btn small secondary" data-cat-save="${idx}">Lưu</button>
+              ${cat.image ? `<button type="button" class="admin-btn small secondary" data-cat-clear="${idx}">Xoá ảnh</button>` : ""}
+              ${idx > 0 ? `<button type="button" class="admin-btn small secondary" data-cat-up="${idx}">↑</button>` : ""}
+              ${idx < CATEGORIES.length - 1 ? `<button type="button" class="admin-btn small secondary" data-cat-down="${idx}">↓</button>` : ""}
+              ${CATEGORIES.length > 1 ? `<button type="button" class="del-btn" data-cat-del="${idx}">Xoá</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      adminCategoryList.querySelectorAll("[data-cat-pick]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editingCatIndex = Number(btn.getAttribute("data-cat-pick"));
+          editingImageIndex = -1;
+          perItemImageInput.click();
+        });
+      });
+
+      adminCategoryList.querySelectorAll("[data-cat-save]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-cat-save"));
+          const nameInput = adminCategoryList.querySelector(`[data-cat-name="${i}"]`);
+          const imgInput = adminCategoryList.querySelector(`[data-cat-img="${i}"]`);
+          if (!CATEGORIES[i]) return;
+          if (nameInput && nameInput.value.trim()) {
+            CATEGORIES[i].name = nameInput.value.trim();
+            CATEGORIES[i].tag = nameInput.value.trim().slice(0, 8).toUpperCase();
+          }
+          if (imgInput) {
+            const val = imgInput.value.trim();
+            if (val || !CATEGORIES[i].image.startsWith("data:")) {
+              CATEGORIES[i].image = val;
+            }
+          }
+          saveCategories();
+          refreshCurrentView();
+          renderCategoryEditor();
+          populateTier2Selectors();
+          renderAdminList();
+        });
+      });
+
+      adminCategoryList.querySelectorAll("[data-cat-clear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-cat-clear"));
+          if (!CATEGORIES[i]) return;
+          CATEGORIES[i].image = "";
+          saveCategories();
+          refreshCurrentView();
+          renderCategoryEditor();
+        });
+      });
+
+      adminCategoryList.querySelectorAll("[data-cat-up]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-cat-up"));
+          if (i <= 0) return;
+          [CATEGORIES[i - 1], CATEGORIES[i]] = [CATEGORIES[i], CATEGORIES[i - 1]];
+          saveCategories();
+          refreshCurrentView();
+          renderCategoryEditor();
+          populateTier2Selectors();
+        });
+      });
+
+      adminCategoryList.querySelectorAll("[data-cat-down]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-cat-down"));
+          if (i >= CATEGORIES.length - 1) return;
+          [CATEGORIES[i + 1], CATEGORIES[i]] = [CATEGORIES[i], CATEGORIES[i + 1]];
+          saveCategories();
+          refreshCurrentView();
+          renderCategoryEditor();
+          populateTier2Selectors();
+        });
+      });
+
+      adminCategoryList.querySelectorAll("[data-cat-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-cat-del"));
+          if (CATEGORIES.length <= 1 || !CATEGORIES[i]) return;
+          const removed = CATEGORIES[i];
+          CATEGORIES.splice(i, 1);
+          const fallbackGroup = resolveValidGroup("");
+          ITEMS = ITEMS.map(it => it.group === removed.id ? { ...it, group: fallbackGroup } : it);
+          if (activeCategory === removed.id) activeCategory = null;
+          saveCategories();
+          saveItems();
+          refreshCurrentView();
+          renderCategoryEditor();
+          populateTier2Selectors();
+          renderAdminList();
+        });
+      });
+    }
+
+    resetCatBtn.addEventListener("click", () => {
+      CATEGORIES = cloneDefaultCategories();
+      ITEMS = ITEMS.map(it => ({ ...it, group: inferGroup(it) }));
+      activeCategory = null;
+      saveCategories();
+      saveItems();
+      refreshCurrentView();
+      renderCategoryEditor();
+      populateTier2Selectors();
+      renderAdminList();
+    });
 
     editAvatarFileInput.addEventListener("change", () => {
       const file = editAvatarFileInput.files && editAvatarFileInput.files[0];
@@ -2185,31 +2749,69 @@
 
     perItemImageInput.addEventListener("change", () => {
       const file = perItemImageInput.files && perItemImageInput.files[0];
-      if (!file || editingImageIndex < 0 || !ITEMS[editingImageIndex]) return;
-      compressImageFile(file, 640, 0.78, (dataUrl) => {
-        ITEMS[editingImageIndex].image = dataUrl;
-        saveItems();
-        renderGrid(ITEMS);
-        renderAdminList();
-        perItemImageInput.value = "";
-        editingImageIndex = -1;
-      });
+      if (!file) return;
+
+      if (editingCatIndex >= 0 && CATEGORIES[editingCatIndex]) {
+        const catIdx = editingCatIndex;
+        compressImageFile(file, 640, 0.78, (dataUrl) => {
+          CATEGORIES[catIdx].image = dataUrl;
+          saveCategories();
+          refreshCurrentView();
+          renderCategoryEditor();
+          perItemImageInput.value = "";
+          editingCatIndex = -1;
+        });
+        return;
+      }
+
+      if (editingImageIndex >= 0 && ITEMS[editingImageIndex]) {
+        const itemIdx = editingImageIndex;
+        compressImageFile(file, 640, 0.78, (dataUrl) => {
+          ITEMS[itemIdx].image = dataUrl;
+          saveItems();
+          refreshCurrentView();
+          renderAdminList();
+          perItemImageInput.value = "";
+          editingImageIndex = -1;
+        });
+      }
     });
 
     function renderAdminList() {
-      adminItemList.innerHTML = ITEMS.map((item, idx) => {
+      syncAdminTier1Selection();
+      const targetId = adminSelectedTier1 || "all";
+      const rows = ITEMS
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => targetId === "all" || inferGroup(item) === targetId);
+
+      if (!rows.length) {
+        adminItemList.innerHTML = `
+          <div style="padding:14px;text-align:center;color:var(--text-muted);font-size:12.5px;">
+            Chưa có mục nào trong danh mục này.
+          </div>
+        `;
+        return;
+      }
+
+      adminItemList.innerHTML = rows.map(({ item, idx }, pos) => {
         const thumbSrc = item.image || PROFILE.avatar || "avatar.png";
         const displayImgUrl = item.image && !item.image.startsWith("data:") ? item.image : "";
+        const grpId = inferGroup(item);
+        const grpCat = CATEGORIES.find(c => c.id === grpId);
+        const grpLabel = grpCat ? grpCat.name : grpId;
+
         return `
           <div class="admin-row">
             <div class="admin-row-left">
               <img src="${thumbSrc}" alt="${item.name}" class="admin-thumb" onerror="this.style.opacity='0.25'" />
               <div class="admin-row-info">
-                <strong>${item.name}</strong>
+                <strong>${pos + 1}. ${item.name} [${grpLabel}]</strong>
                 <span>${item.image ? (item.image.startsWith("data:") ? "Ảnh tải lên" : item.image) : "Chưa đặt ảnh riêng"}</span>
               </div>
             </div>
             <div class="admin-row-actions">
+              ${pos > 0 ? `<button type="button" class="admin-btn small secondary" data-move-up="${idx}">↑</button>` : ""}
+              ${pos < rows.length - 1 ? `<button type="button" class="admin-btn small secondary" data-move-down="${idx}">↓</button>` : ""}
               <button type="button" class="admin-btn small" data-pick-img="${idx}">Chọn ảnh</button>
               <input type="text" class="img-url-mini" placeholder="Link ảnh..." value="${displayImgUrl}" data-url-img="${idx}" />
               <button type="button" class="admin-btn small secondary" data-save-url="${idx}">Lưu ảnh</button>
@@ -2220,9 +2822,38 @@
         `;
       }).join("");
 
+      adminItemList.querySelectorAll("[data-move-up]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-move-up"));
+          const filterFn = targetId === "all" ? () => true : (it => inferGroup(it) === targetId);
+          let prev = i - 1;
+          while (prev >= 0 && !filterFn(ITEMS[prev])) prev--;
+          if (prev < 0) return;
+          [ITEMS[prev], ITEMS[i]] = [ITEMS[i], ITEMS[prev]];
+          saveItems();
+          refreshCurrentView();
+          renderAdminList();
+        });
+      });
+
+      adminItemList.querySelectorAll("[data-move-down]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-move-down"));
+          const filterFn = targetId === "all" ? () => true : (it => inferGroup(it) === targetId);
+          let next = i + 1;
+          while (next < ITEMS.length && !filterFn(ITEMS[next])) next++;
+          if (next >= ITEMS.length) return;
+          [ITEMS[i], ITEMS[next]] = [ITEMS[next], ITEMS[i]];
+          saveItems();
+          refreshCurrentView();
+          renderAdminList();
+        });
+      });
+
       adminItemList.querySelectorAll("[data-pick-img]").forEach(btn => {
         btn.addEventListener("click", () => {
           editingImageIndex = Number(btn.getAttribute("data-pick-img"));
+          editingCatIndex = -1;
           perItemImageInput.click();
         });
       });
@@ -2234,7 +2865,7 @@
           if (!inputEl || !ITEMS[i]) return;
           ITEMS[i].image = inputEl.value.trim();
           saveItems();
-          renderGrid(ITEMS);
+          refreshCurrentView();
           renderAdminList();
         });
       });
@@ -2245,7 +2876,7 @@
           if (!ITEMS[i]) return;
           ITEMS[i].image = "";
           saveItems();
-          renderGrid(ITEMS);
+          refreshCurrentView();
           renderAdminList();
         });
       });
@@ -2255,7 +2886,7 @@
           const i = Number(btn.getAttribute("data-del-idx"));
           ITEMS.splice(i, 1);
           saveItems();
-          renderGrid(ITEMS);
+          refreshCurrentView();
           renderAdminList();
         });
       });
@@ -2267,7 +2898,9 @@
         closePasswordModal();
         adminPanel.classList.add("open");
         populateFbInputs();
+        renderCategoryEditor();
         renderProfileEditor();
+        populateTier2Selectors();
         renderAdminList();
         adminPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
@@ -2302,6 +2935,7 @@
     addItemForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const nameVal = document.getElementById("newName").value.trim();
+      const grpVal = resolveValidGroup(newGroupSelect.value);
       const urlVal = document.getElementById("newUrl").value.trim();
       const imgVal = document.getElementById("newImage").value.trim();
       const kwRaw = document.getElementById("newKeywords").value.trim();
@@ -2313,16 +2947,21 @@
 
       ITEMS.push({
         id: "custom_" + Date.now(),
+        group: grpVal,
         name: nameVal,
         keywords: kwArr.length ? kwArr : [normalizeText(nameVal)],
         url: urlVal,
         image: imgVal,
-        icon: "fa-gamepad",
-        gradient: "linear-gradient(135deg, #9b59ff, #00d2ff)"
+        icon: grpVal === "app" ? "fa-mobile-screen-button" : "fa-gamepad",
+        gradient: grpVal === "app"
+          ? "linear-gradient(135deg, #e056fd, #6c5ce7)"
+          : "linear-gradient(135deg, #9b59ff, #00d2ff)"
       });
 
+      adminSelectedTier1 = grpVal;
       saveItems();
-      renderGrid(ITEMS);
+      refreshCurrentView();
+      populateTier2Selectors();
       renderAdminList();
       addItemForm.reset();
     });
@@ -2338,7 +2977,7 @@
     resetDefaultBtn.addEventListener("click", () => {
       ITEMS = DEFAULT_ITEMS.map(item => ({ ...item }));
       saveItems();
-      renderGrid(ITEMS);
+      refreshCurrentView();
       renderAdminList();
     });
 
@@ -2375,10 +3014,11 @@
       }
     });
 
+    syncAdminTier1Selection();
     populateFbInputs();
     renderProfile();
     loadMusicConfig();
-    renderGrid(ITEMS);
+    renderCategoriesView();
     syncFromCloud();
   </script>
 </body>
