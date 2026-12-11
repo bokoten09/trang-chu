@@ -217,10 +217,10 @@
     .music-pill {
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: rgba(26, 18, 51, 0.92);
       border: 1px solid rgba(155, 89, 255, 0.45);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-size: 12.5px;
       color: #f5f3ff;
@@ -242,10 +242,29 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
+    }
+
+    .music-next-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .music-next-btn:hover {
+      background: rgba(0, 210, 255, 0.22);
     }
 
     .music-track-name {
-      max-width: 150px;
+      max-width: 190px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -875,6 +894,21 @@
       align-items: center;
     }
 
+    .music-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .music-playlist-preview {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #d6cff0;
+      line-height: 1.5;
+    }
+
     .music-hint {
       font-size: 12px;
       color: var(--text-muted);
@@ -1223,7 +1257,8 @@
 </head>
 <body>
 
-  <audio id="bgMusicPlayer" loop autoplay playsinline preload="auto"></audio>
+  <!-- Không đặt loop trên thẻ <audio> để sự kiện 'ended' chuyển sang bài tiếp theo và hết danh sách quay về bài 1 -->
+  <audio id="bgMusicPlayer" playsinline preload="auto"></audio>
   <input type="file" id="perItemImageInput" accept="image/*" style="display: none;" />
 
   <div class="app-shell">
@@ -1270,6 +1305,9 @@
               <i class="fa-solid fa-play" id="musicToggleIcon"></i>
             </button>
             <span class="music-track-name" id="musicTrackLabel">Nhạc trang chủ</span>
+            <button type="button" class="music-next-btn" id="musicNextBtn" title="Bài tiếp theo">
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
           </div>
         </div>
 
@@ -1412,22 +1450,28 @@
           <div class="admin-sub-title">
             <div class="admin-sub-title-left">
               <i class="fa-solid fa-music" style="color: var(--accent-cyan);"></i>
-              <span>Nhạc trang chủ (tự bật khi vào web)</span>
+              <span>Danh sách nhạc trang chủ (chạy lần lượt hết quay lại bài 1)</span>
             </div>
           </div>
           <div class="music-controls-row">
-            <input type="text" class="admin-input" id="musicTitleInput" placeholder="Tên bài nhạc (VD: Nhạc nền)" />
-            <input type="text" class="admin-input" id="musicUrlInput" placeholder="Link hoặc tên file .mp3 (VD: nhac.mp3)..." />
+            <input type="text" class="admin-input" id="musicTitleInput" placeholder="Tên danh sách / bài (VD: Playlist Chill)" />
+            <input type="text" class="admin-input" id="musicUrlInput" placeholder="Thêm nhanh 1 link hoặc tên file .mp3..." />
             <label class="file-pick-label" for="musicFileInput">
               <i class="fa-solid fa-upload"></i>
-              <span>Chọn file .mp3</span>
+              <span>Thêm file .mp3</span>
             </label>
-            <input type="file" id="musicFileInput" accept=".mp3,audio/mpeg,audio/*" style="display: none;" />
-            <button type="button" class="admin-btn" id="saveMusicBtn">Lưu &amp; Tự bật</button>
-            <button type="button" class="admin-btn secondary" id="clearMusicBtn">Xoá nhạc</button>
+            <input type="file" id="musicFileInput" accept=".mp3,audio/mpeg,audio/*" multiple style="display: none;" />
+            <button type="button" class="admin-btn" id="saveMusicBtn">Lưu &amp; Phát playlist</button>
+            <button type="button" class="admin-btn secondary" id="clearMusicBtn">Xoá tất cả nhạc</button>
           </div>
+          <textarea
+            class="admin-input music-textarea"
+            id="musicPlaylistTextarea"
+            placeholder="Nhập nhiều file/link nhạc (mỗi dòng 1 bài hoặc cách nhau bằng dấu phẩy). VD:&#10;nhac1.mp3&#10;nhac2.mp3&#10;https://example.com/nhac3.mp3"
+          ></textarea>
+          <div class="music-playlist-preview" id="musicPlaylistPreview">Danh sách hiện tại: chưa có bài nhạc nào.</div>
           <p class="music-hint">
-            Gợi ý: Nếu đăng lên GitHub Pages, hãy upload file <code>.mp3</code> lên cùng thư mục rồi nhập tên file (VD: <code>nhac.mp3</code>) hoặc dán link <code>.mp3</code> để khách truy cập đều nghe tự động.
+            Gợi ý: Nếu đăng lên GitHub Pages, hãy upload các file <code>.mp3</code> cùng thư mục với <code>index.html</code> rồi liệt kê mỗi dòng 1 tên file (VD: <code>b1.mp3</code>, <code>b2.mp3</code>, <code>b3.mp3</code>) để tự phát lần lượt và lặp lại từ bài 1.
           </p>
         </div>
 
@@ -1796,32 +1840,6 @@
       } catch (e) {}
     }
 
-    function buildFullConfigObject() {
-      const musicTitle = document.getElementById("musicTitleInput").value.trim() || "Nhạc trang chủ";
-      const musicUrlVal = document.getElementById("musicUrlInput").value.trim();
-      let musicSrc = "";
-      if (pendingUploadedAudio) {
-        musicSrc = pendingUploadedAudio;
-      } else if (musicUrlVal && musicUrlVal !== "[File MP3 đã chọn]") {
-        musicSrc = musicUrlVal;
-      } else {
-        try {
-          const savedMusic = JSON.parse(localStorage.getItem(MUSIC_KEY) || "null");
-          if (savedMusic && savedMusic.src) musicSrc = savedMusic.src;
-        } catch (e) {}
-      }
-
-      return {
-        profile: PROFILE,
-        categories: CATEGORIES,
-        music: {
-          title: musicTitle,
-          src: musicSrc
-        },
-        items: ITEMS
-      };
-    }
-
     const socialRowEl = document.getElementById("socialRow");
     const socialEditListEl = document.getElementById("socialEditList");
     const sideTier1ListEl = document.getElementById("sideTier1List");
@@ -2163,23 +2181,117 @@
       }
     });
 
+    /* ================= HỆ THỐNG PHÁT PLAYLIST NHẠC LẶP VÒNG ================= */
     const bgMusicPlayer = document.getElementById("bgMusicPlayer");
     const musicPill = document.getElementById("musicPill");
     const musicToggleBtn = document.getElementById("musicToggleBtn");
     const musicToggleIcon = document.getElementById("musicToggleIcon");
+    const musicNextBtn = document.getElementById("musicNextBtn");
     const musicTrackLabel = document.getElementById("musicTrackLabel");
     const musicTitleInput = document.getElementById("musicTitleInput");
     const musicUrlInput = document.getElementById("musicUrlInput");
     const musicFileInput = document.getElementById("musicFileInput");
+    const musicPlaylistTextarea = document.getElementById("musicPlaylistTextarea");
+    const musicPlaylistPreview = document.getElementById("musicPlaylistPreview");
     const saveMusicBtn = document.getElementById("saveMusicBtn");
     const clearMusicBtn = document.getElementById("clearMusicBtn");
 
-    let pendingUploadedAudio = "";
+    let playlistTracks = []; // Mảng chứa { title, src }
+    let currentTrackIndex = 0;
     let userPausedMusic = false;
+    let consecutiveErrorSkips = 0;
 
-    function tryAutoPlayMusic() {
-      if (!bgMusicPlayer.src || userPausedMusic) return;
+    function getShortTrackName(src, fallbackTitle, idx, total) {
+      let clean = fallbackTitle || "";
+      if (!clean && src) {
+        if (src.startsWith("data:")) {
+          clean = `File MP3 #${idx + 1}`;
+        } else {
+          const withoutQuery = src.split("?")[0].split("#")[0];
+          const lastSeg = withoutQuery.split("/").pop() || withoutQuery;
+          clean = decodeURIComponent(lastSeg).replace(/\.[^/.]+$/, "") || `Bài ${idx + 1}`;
+        }
+      }
+      if (!clean) clean = `Bài ${idx + 1}`;
+      return total > 1 ? `${clean} (${idx + 1}/${total})` : clean;
+    }
+
+    function updateMusicLabel() {
+      if (!playlistTracks.length) {
+        musicTrackLabel.textContent = "Nhạc trang chủ";
+        return;
+      }
+      const idx = ((currentTrackIndex % playlistTracks.length) + playlistTracks.length) % playlistTracks.length;
+      const track = playlistTracks[idx];
+      const baseTitle = musicTitleInput.value.trim();
+      const displayName = track.title || (baseTitle && playlistTracks.length === 1 ? baseTitle : "");
+      musicTrackLabel.textContent = getShortTrackName(track.src, displayName, idx, playlistTracks.length);
+    }
+
+    function updatePlaylistPreview() {
+      if (!playlistTracks.length) {
+        musicPlaylistPreview.textContent = "Danh sách hiện tại: chưa có bài nhạc nào.";
+        return;
+      }
+      const summary = playlistTracks.map((t, i) => {
+        const label = t.src.startsWith("data:") ? `${t.title || "File MP3"} (đã tải lên)` : t.src;
+        return `${i + 1}. ${label}`;
+      }).join("  |  ");
+      musicPlaylistPreview.textContent = `Danh sách (${playlistTracks.length} bài, hết quay lại bài 1): ${summary}`;
+    }
+
+    function parseLinesToTracks(rawText, defaultTitle) {
+      if (!rawText) return [];
+      return String(rawText)
+        .split(/[\r\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map((src, i) => ({
+          title: i === 0 && defaultTitle ? defaultTitle : "",
+          src
+        }));
+    }
+
+    function normalizeMusicConfig(cfg) {
+      if (!cfg || typeof cfg !== "object") {
+        return { title: "", tracks: [] };
+      }
+      const title = String(cfg.title || "").trim();
+      let tracks = [];
+
+      if (Array.isArray(cfg.tracks) && cfg.tracks.length > 0) {
+        tracks = cfg.tracks
+          .map(item => {
+            if (typeof item === "string") {
+              const s = item.trim();
+              return s ? { title: "", src: s } : null;
+            }
+            if (item && typeof item === "object" && item.src) {
+              return {
+                title: String(item.title || "").trim(),
+                src: String(item.src).trim()
+              };
+            }
+            return null;
+          })
+          .filter(Boolean);
+      } else if (cfg.src) {
+        const rawSrc = String(cfg.src).trim();
+        // Nếu người dùng nhập nhiều link cách nhau bằng xuống dòng/dấu phẩy (trừ data: URL)
+        if (!rawSrc.startsWith("data:") && /[\r\n,]/.test(rawSrc)) {
+          tracks = parseLinesToTracks(rawSrc, title);
+        } else {
+          tracks = [{ title, src: rawSrc }];
+        }
+      }
+
+      return { title, tracks };
+    }
+
+    function tryPlayCurrentTrack() {
+      if (!playlistTracks.length || userPausedMusic) return;
       bgMusicPlayer.play().then(() => {
+        consecutiveErrorSkips = 0;
         musicToggleIcon.className = "fa-solid fa-pause";
       }).catch(() => {
         musicToggleIcon.className = "fa-solid fa-play";
@@ -2188,8 +2300,9 @@
 
     function bindUnlockOnce() {
       const unlockHandler = () => {
-        if (bgMusicPlayer.src && bgMusicPlayer.paused && !userPausedMusic) {
+        if (playlistTracks.length && bgMusicPlayer.paused && !userPausedMusic) {
           bgMusicPlayer.play().then(() => {
+            consecutiveErrorSkips = 0;
             musicToggleIcon.className = "fa-solid fa-pause";
           }).catch(() => {});
         }
@@ -2200,25 +2313,69 @@
       document.addEventListener("keydown", unlockHandler, { once: true });
     }
 
-    function applyMusicConfig(cfg, shouldAutoPlay = true) {
-      if (!cfg || !cfg.src) {
+    function loadTrackAt(index, shouldPlay = true) {
+      if (!playlistTracks.length) {
         bgMusicPlayer.pause();
         bgMusicPlayer.removeAttribute("src");
         musicPill.classList.remove("has-track");
         musicToggleIcon.className = "fa-solid fa-play";
+        updatePlaylistPreview();
         return;
       }
-      userPausedMusic = false;
-      bgMusicPlayer.src = cfg.src;
-      bgMusicPlayer.load();
-      musicTrackLabel.textContent = cfg.title || "Nhạc trang chủ";
-      musicPill.classList.add("has-track");
-      musicToggleIcon.className = "fa-solid fa-play";
 
-      if (shouldAutoPlay) {
-        tryAutoPlayMusic();
+      currentTrackIndex = ((index % playlistTracks.length) + playlistTracks.length) % playlistTracks.length;
+      const track = playlistTracks[currentTrackIndex];
+      musicPill.classList.add("has-track");
+      updateMusicLabel();
+      updatePlaylistPreview();
+
+      bgMusicPlayer.src = track.src;
+      bgMusicPlayer.load();
+
+      if (shouldPlay && !userPausedMusic) {
+        tryPlayCurrentTrack();
         bindUnlockOnce();
+      } else {
+        musicToggleIcon.className = "fa-solid fa-play";
       }
+    }
+
+    // Khi hết 1 bài -> tự chuyển bài tiếp theo; hết danh sách thì quay về index 0
+    bgMusicPlayer.addEventListener("ended", () => {
+      if (!playlistTracks.length || userPausedMusic) return;
+      loadTrackAt(currentTrackIndex + 1, true);
+    });
+
+    // Nếu 1 file lỗi/404 -> bỏ qua sang bài tiếp theo để không kẹt playlist
+    bgMusicPlayer.addEventListener("error", () => {
+      if (!playlistTracks.length || !bgMusicPlayer.getAttribute("src")) return;
+      consecutiveErrorSkips += 1;
+      if (consecutiveErrorSkips < playlistTracks.length && !userPausedMusic) {
+        loadTrackAt(currentTrackIndex + 1, true);
+      } else {
+        musicToggleIcon.className = "fa-solid fa-play";
+      }
+    });
+
+    function applyMusicConfig(cfg, shouldAutoPlay = true) {
+      const normalized = normalizeMusicConfig(cfg);
+      playlistTracks = normalized.tracks;
+      consecutiveErrorSkips = 0;
+
+      if (!playlistTracks.length) {
+        loadTrackAt(0, false);
+        return;
+      }
+
+      userPausedMusic = false;
+      loadTrackAt(0, shouldAutoPlay);
+    }
+
+    function syncTextareaFromPlaylist() {
+      const textLines = playlistTracks
+        .filter(t => t && t.src && !t.src.startsWith("data:"))
+        .map(t => t.src);
+      musicPlaylistTextarea.value = textLines.join("\n");
     }
 
     function loadMusicConfig() {
@@ -2226,53 +2383,91 @@
         const raw = localStorage.getItem(MUSIC_KEY);
         if (raw) {
           const cfg = JSON.parse(raw);
-          if (cfg && cfg.src) {
-            musicTitleInput.value = cfg.title || "";
-            if (!cfg.src.startsWith("data:")) {
-              musicUrlInput.value = cfg.src;
-            }
-            applyMusicConfig(cfg, true);
+          const normalized = normalizeMusicConfig(cfg);
+          if (normalized.tracks.length > 0) {
+            musicTitleInput.value = normalized.title || "";
+            syncTextareaFromPlaylist();
+            applyMusicConfig(normalized, true);
+          } else {
+            updatePlaylistPreview();
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        updatePlaylistPreview();
+      }
     }
 
     musicFileInput.addEventListener("change", () => {
-      const file = musicFileInput.files && musicFileInput.files[0];
-      if (!file) return;
+      const files = Array.from(musicFileInput.files || []);
+      if (!files.length) return;
+
       if (!musicTitleInput.value.trim()) {
-        musicTitleInput.value = file.name.replace(/\.[^/.]+$/, "");
+        musicTitleInput.value = files[0].name.replace(/\.[^/.]+$/, "");
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        pendingUploadedAudio = String(reader.result || "");
-        musicUrlInput.value = "[File MP3 đã chọn]";
-      };
-      reader.readAsDataURL(file);
+
+      const readers = files.map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          src: String(reader.result || "")
+        });
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      }));
+
+      Promise.all(readers).then(loaded => {
+        const valid = loaded.filter(x => x && x.src);
+        if (!valid.length) return;
+        playlistTracks = playlistTracks.concat(valid);
+        updatePlaylistPreview();
+        musicUrlInput.value = `[Đã thêm ${valid.length} file MP3]`;
+        musicFileInput.value = "";
+      });
     });
 
     saveMusicBtn.addEventListener("click", () => {
       const title = musicTitleInput.value.trim() || "Nhạc trang chủ";
-      const urlVal = musicUrlInput.value.trim();
-      const src = pendingUploadedAudio || (urlVal && urlVal !== "[File MP3 đã chọn]" ? urlVal : "");
-      if (!src) return;
+      const quickVal = musicUrlInput.value.trim();
+      const textTracks = parseLinesToTracks(musicPlaylistTextarea.value, "");
+      const dataTracks = playlistTracks.filter(t => t.src && t.src.startsWith("data:"));
 
-      const cfg = { title, src };
+      let merged = [...dataTracks, ...textTracks];
+      if (quickVal && !quickVal.startsWith("[Đã thêm ")) {
+        const quickList = parseLinesToTracks(quickVal, "");
+        quickList.forEach(q => {
+          if (!merged.some(m => m.src === q.src)) merged.push(q);
+        });
+      }
+
+      if (!merged.length) return;
+
+      const cfg = {
+        title,
+        src: merged[0].src,
+        tracks: merged
+      };
+
       try {
         localStorage.setItem(MUSIC_KEY, JSON.stringify(cfg));
       } catch (e) {}
-      pendingUploadedAudio = "";
+
+      musicUrlInput.value = "";
+      syncTextareaFromPlaylist();
       applyMusicConfig(cfg, true);
-      saveMusicBtn.textContent = "Đã lưu & bật!";
-      setTimeout(() => { saveMusicBtn.textContent = "Lưu & Tự bật"; }, 1400);
+
+      saveMusicBtn.textContent = `Đã lưu (${merged.length} bài)!`;
+      setTimeout(() => { saveMusicBtn.textContent = "Lưu & Phát playlist"; }, 1400);
     });
 
     clearMusicBtn.addEventListener("click", () => {
-      pendingUploadedAudio = "";
+      playlistTracks = [];
+      currentTrackIndex = 0;
       userPausedMusic = false;
+      consecutiveErrorSkips = 0;
       musicTitleInput.value = "";
       musicUrlInput.value = "";
       musicFileInput.value = "";
+      musicPlaylistTextarea.value = "";
       try {
         localStorage.removeItem(MUSIC_KEY);
       } catch (e) {}
@@ -2280,9 +2475,13 @@
     });
 
     musicToggleBtn.addEventListener("click", () => {
-      if (!bgMusicPlayer.src) return;
+      if (!playlistTracks.length) return;
+      if (!bgMusicPlayer.getAttribute("src")) {
+        loadTrackAt(currentTrackIndex, false);
+      }
       if (bgMusicPlayer.paused) {
         userPausedMusic = false;
+        consecutiveErrorSkips = 0;
         bgMusicPlayer.play().then(() => {
           musicToggleIcon.className = "fa-solid fa-pause";
         }).catch(() => {});
@@ -2293,9 +2492,35 @@
       }
     });
 
-    window.addEventListener("load", () => {
-      tryAutoPlayMusic();
+    musicNextBtn.addEventListener("click", () => {
+      if (!playlistTracks.length) return;
+      userPausedMusic = false;
+      consecutiveErrorSkips = 0;
+      loadTrackAt(currentTrackIndex + 1, true);
     });
+
+    window.addEventListener("load", () => {
+      tryPlayCurrentTrack();
+    });
+
+    function buildFullConfigObject() {
+      const musicTitle = musicTitleInput.value.trim() || "Nhạc trang chủ";
+      const textTracks = parseLinesToTracks(musicPlaylistTextarea.value, "");
+      const dataTracks = playlistTracks.filter(t => t.src && t.src.startsWith("data:"));
+      const combinedTracks = [...dataTracks, ...textTracks];
+      const finalTracks = combinedTracks.length ? combinedTracks : playlistTracks;
+
+      return {
+        profile: PROFILE,
+        categories: CATEGORIES,
+        music: {
+          title: musicTitle,
+          src: finalTracks[0] ? finalTracks[0].src : "",
+          tracks: finalTracks
+        },
+        items: ITEMS
+      };
+    }
 
     const fbDbUrlInput = document.getElementById("fbDbUrlInput");
     const fbNodeInput = document.getElementById("fbNodeInput");
@@ -2384,15 +2609,22 @@
         refreshCurrentView();
       }
 
-      if (data.music && data.music.src) {
-        try {
-          localStorage.setItem(MUSIC_KEY, JSON.stringify(data.music));
-        } catch (e) {}
-        if (!musicTitleInput.value) musicTitleInput.value = data.music.title || "";
-        if (!musicUrlInput.value && !String(data.music.src).startsWith("data:")) {
-          musicUrlInput.value = data.music.src;
+      if (data.music) {
+        const normalizedMusic = normalizeMusicConfig(data.music);
+        if (normalizedMusic.tracks.length > 0) {
+          const savedObj = {
+            title: normalizedMusic.title,
+            src: normalizedMusic.tracks[0].src,
+            tracks: normalizedMusic.tracks
+          };
+          try {
+            localStorage.setItem(MUSIC_KEY, JSON.stringify(savedObj));
+          } catch (e) {}
+          if (!musicTitleInput.value) musicTitleInput.value = normalizedMusic.title || "";
+          playlistTracks = normalizedMusic.tracks;
+          syncTextareaFromPlaylist();
+          applyMusicConfig(savedObj, true);
         }
-        applyMusicConfig(data.music, true);
       }
 
       if (adminPanel.classList.contains("open")) {
@@ -2902,6 +3134,7 @@
         renderProfileEditor();
         populateTier2Selectors();
         renderAdminList();
+        updatePlaylistPreview();
         adminPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         passwordError.textContent = "Mật khẩu không chính xác.";
