@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyen Bang 👑 - Menu Game Hub</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <title>Nguyen Bang - Menu Game Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --bg-dark: #090614;
-      --bg-panel: #130d26;
-      --bg-card: #1a1233;
+      --bg-dark: #0b0717;
+      --bg-card: #150d2b;
       --border-glow: rgba(155, 89, 255, 0.35);
       --accent-purple: #9b59ff;
-      --accent-pink: #e056fd;
       --accent-cyan: #00d2ff;
-      --text-main: #f5f3ff;
+      --accent-pink: #ff4ecd;
+      --text-main: #ffffff;
       --text-muted: #a69ec7;
     }
 
@@ -22,32 +21,24 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     html {
       scroll-behavior: smooth;
     }
 
-    section[id],
-    div[id] {
-      scroll-margin-top: 20px;
-    }
-
     body {
-      background: radial-gradient(circle at 65% 12%, rgba(138, 43, 226, 0.25), transparent 45%),
-                  radial-gradient(circle at 20% 50%, rgba(72, 52, 212, 0.18), transparent 50%),
-                  var(--bg-dark);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top right, #231147 0%, #0d081c 45%, #07050f 100%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
 
     .app-shell {
@@ -57,16 +48,16 @@
     }
 
     .sidebar {
-      width: 240px;
-      background: linear-gradient(180deg, #120b24 0%, #0b0717 100%);
-      border-right: 1px solid rgba(155, 89, 255, 0.2);
-      padding: 22px 16px;
+      width: 230px;
+      background: #110a24;
+      border-right: 1px solid rgba(155, 89, 255, 0.22);
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 24px;
       flex-shrink: 0;
       z-index: 200;
-      transition: transform 0.28s ease;
+      transition: transform 0.25s ease;
     }
 
     .brand-logo {
@@ -77,55 +68,54 @@
     }
 
     .brand-logo img {
-      width: 40px;
-      height: 40px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent-purple);
-      box-shadow: 0 0 14px rgba(155, 89, 255, 0.45);
-      background: #1a1233;
+      border: 1.5px solid var(--accent-cyan);
     }
 
     .brand-title {
-      font-size: 20px;
-      font-weight: 900;
-      font-style: italic;
-      background: linear-gradient(90deg, #fff, #d6a2ff, #70a1ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.4px;
+      font-family: "Segoe Script", "Brush Script MT", cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: #e0aaff;
+      text-shadow: 0 0 12px rgba(155, 89, 255, 0.55);
     }
 
     .side-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .side-link {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
       font-size: 14px;
       font-weight: 600;
-      color: var(--text-muted);
       transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .side-link:hover,
-    .side-link.active {
-      background: linear-gradient(90deg, rgba(155, 89, 255, 0.24), rgba(0, 210, 255, 0.08));
-      color: #ffffff;
-      border-left: 3px solid var(--accent-purple);
     }
 
     .side-link i {
       width: 18px;
       text-align: center;
-      color: #c58cff;
+      font-size: 15px;
+    }
+
+    .side-link:hover {
+      color: #ffffff;
+      background: rgba(155, 89, 255, 0.14);
+    }
+
+    .side-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(155, 89, 255, 0.28), rgba(155, 89, 255, 0.06));
+      border-left: 3px solid var(--accent-purple);
     }
 
     .side-tier1-wrap {
@@ -149,34 +139,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 9px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
-      color: #dcd5f5;
+      color: #cfc6eb;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .side-tier1-item:hover,
-    .side-tier1-item.active {
-      background: rgba(155, 89, 255, 0.22);
+    .side-tier1-item:hover {
+      background: rgba(155, 89, 255, 0.16);
       color: #ffffff;
+    }
+
+    .side-tier1-item.active {
+      background: rgba(0, 210, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(0, 210, 255, 0.35);
     }
 
     .main-content {
       flex: 1;
-      padding: 18px 24px 36px;
-      max-width: 1240px;
-      margin: 0 auto;
-      width: 100%;
+      padding: 18px 26px 36px;
+      min-width: 0;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
@@ -217,13 +211,14 @@
     .music-pill {
       display: none;
       align-items: center;
-      gap: 6px;
-      background: rgba(26, 18, 51, 0.92);
-      border: 1px solid rgba(155, 89, 255, 0.45);
-      padding: 6px 10px;
+      gap: 7px;
+      background: rgba(26, 18, 51, 0.95);
+      border: 1px solid rgba(155, 89, 255, 0.55);
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 12.5px;
       color: #f5f3ff;
+      box-shadow: 0 0 14px rgba(155, 89, 255, 0.2);
     }
 
     .music-pill.has-track {
@@ -249,7 +244,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
       font-size: 10px;
@@ -264,7 +259,7 @@
     }
 
     .music-track-name {
-      max-width: 190px;
+      max-width: 210px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -889,17 +884,17 @@
 
     .music-controls-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
       align-items: center;
     }
 
     .music-textarea {
       width: 100%;
-      min-height: 76px;
+      min-height: 82px;
       resize: vertical;
       margin-top: 10px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .music-playlist-preview {
@@ -1257,7 +1252,6 @@
 </head>
 <body>
 
-  <!-- Không đặt loop trên thẻ <audio> để sự kiện 'ended' chuyển sang bài tiếp theo và hết danh sách quay về bài 1 -->
   <audio id="bgMusicPlayer" playsinline preload="auto"></audio>
   <input type="file" id="perItemImageInput" accept="image/*" style="display: none;" />
 
@@ -1304,7 +1298,7 @@
             <button type="button" class="music-toggle-btn" id="musicToggleBtn" title="Phát / Tạm dừng nhạc">
               <i class="fa-solid fa-play" id="musicToggleIcon"></i>
             </button>
-            <span class="music-track-name" id="musicTrackLabel">Nhạc trang chủ</span>
+            <span class="music-track-name" id="musicTrackLabel">Part 1 (1/5)</span>
             <button type="button" class="music-next-btn" id="musicNextBtn" title="Bài tiếp theo">
               <i class="fa-solid fa-forward-step"></i>
             </button>
@@ -1452,9 +1446,10 @@
               <i class="fa-solid fa-music" style="color: var(--accent-cyan);"></i>
               <span>Danh sách nhạc trang chủ (chạy lần lượt hết quay lại bài 1)</span>
             </div>
+            <button type="button" class="admin-btn small secondary" id="resetMusicBtn">Mặc định 5 file repo</button>
           </div>
           <div class="music-controls-row">
-            <input type="text" class="admin-input" id="musicTitleInput" placeholder="Tên danh sách / bài (VD: Playlist Chill)" />
+            <input type="text" class="admin-input" id="musicTitleInput" placeholder="Tên playlist (VD: Nhạc nền)" />
             <input type="text" class="admin-input" id="musicUrlInput" placeholder="Thêm nhanh 1 link hoặc tên file .mp3..." />
             <label class="file-pick-label" for="musicFileInput">
               <i class="fa-solid fa-upload"></i>
@@ -1462,16 +1457,16 @@
             </label>
             <input type="file" id="musicFileInput" accept=".mp3,audio/mpeg,audio/*" multiple style="display: none;" />
             <button type="button" class="admin-btn" id="saveMusicBtn">Lưu &amp; Phát playlist</button>
-            <button type="button" class="admin-btn secondary" id="clearMusicBtn">Xoá tất cả nhạc</button>
+            <button type="button" class="admin-btn secondary" id="clearMusicBtn">Tắt nhạc</button>
           </div>
           <textarea
             class="admin-input music-textarea"
             id="musicPlaylistTextarea"
-            placeholder="Nhập nhiều file/link nhạc (mỗi dòng 1 bài hoặc cách nhau bằng dấu phẩy). VD:&#10;nhac1.mp3&#10;nhac2.mp3&#10;https://example.com/nhac3.mp3"
+            placeholder="Mỗi dòng 1 tên file hoặc link .mp3. Mặc định repo có:&#10;part1.mp3&#10;part2.mp3&#10;part3.mp3&#10;part4.mp3&#10;part5.mp3"
           ></textarea>
-          <div class="music-playlist-preview" id="musicPlaylistPreview">Danh sách hiện tại: chưa có bài nhạc nào.</div>
+          <div class="music-playlist-preview" id="musicPlaylistPreview"></div>
           <p class="music-hint">
-            Gợi ý: Nếu đăng lên GitHub Pages, hãy upload các file <code>.mp3</code> cùng thư mục với <code>index.html</code> rồi liệt kê mỗi dòng 1 tên file (VD: <code>b1.mp3</code>, <code>b2.mp3</code>, <code>b3.mp3</code>) để tự phát lần lượt và lặp lại từ bài 1.
+            Nhạc chạy lần lượt từ đầu đến hết danh sách rồi tự quay lại bài 1. Khi thoát ra màn hình chính hoặc đổi ứng dụng nhạc vẫn chạy nền; chỉ dừng khi bạn bấm nút dừng, xoá tab, hoặc mở video/nhạc khác chiếm quyền âm thanh.
           </p>
         </div>
 
@@ -1541,9 +1536,17 @@
 
     const STORAGE_KEY = "nb_hub_items_v3";
     const CAT_KEY = "nb_hub_cats_v3";
-    const MUSIC_KEY = "nb_hub_music_v3";
+    const MUSIC_KEY = "nb_hub_music_v4";
     const PROFILE_KEY = "nb_hub_profile_v3";
     const FB_CFG_KEY = "nb_hub_fb_cfg_v3";
+
+    const DEFAULT_PLAYLIST = [
+      { title: "Part 1", src: "part1.mp3" },
+      { title: "Part 2", src: "part2.mp3" },
+      { title: "Part 3", src: "part3.mp3" },
+      { title: "Part 4", src: "part4.mp3" },
+      { title: "Part 5", src: "part5.mp3" }
+    ];
 
     const DEFAULT_CATEGORIES = [
       {
@@ -2181,7 +2184,7 @@
       }
     });
 
-    /* ================= HỆ THỐNG PHÁT PLAYLIST NHẠC LẶP VÒNG ================= */
+    /* ================= HỆ THỐNG PHÁT PLAYLIST NHẠC NỀN & LẶP VÒNG ================= */
     const bgMusicPlayer = document.getElementById("bgMusicPlayer");
     const musicPill = document.getElementById("musicPill");
     const musicToggleBtn = document.getElementById("musicToggleBtn");
@@ -2194,9 +2197,10 @@
     const musicPlaylistTextarea = document.getElementById("musicPlaylistTextarea");
     const musicPlaylistPreview = document.getElementById("musicPlaylistPreview");
     const saveMusicBtn = document.getElementById("saveMusicBtn");
+    const resetMusicBtn = document.getElementById("resetMusicBtn");
     const clearMusicBtn = document.getElementById("clearMusicBtn");
 
-    let playlistTracks = []; // Mảng chứa { title, src }
+    let playlistTracks = DEFAULT_PLAYLIST.map(t => ({ ...t }));
     let currentTrackIndex = 0;
     let userPausedMusic = false;
     let consecutiveErrorSkips = 0;
@@ -2216,9 +2220,56 @@
       return total > 1 ? `${clean} (${idx + 1}/${total})` : clean;
     }
 
-    function updateMusicLabel() {
+    function updateMediaSessionMetadata() {
+      if (!("mediaSession" in navigator) || !playlistTracks.length) return;
+      const idx = ((currentTrackIndex % playlistTracks.length) + playlistTracks.length) % playlistTracks.length;
+      const track = playlistTracks[idx];
+      const titleText = getShortTrackName(track.src, track.title, idx, playlistTracks.length);
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: titleText,
+          artist: PROFILE.brandName || "Nguyen Bang",
+          album: musicTitleInput.value.trim() || "Menu Game Hub",
+          artwork: [
+            { src: PROFILE.avatar || "avatar.png", sizes: "512x512", type: "image/png" }
+          ]
+        });
+      } catch (e) {}
+    }
+
+    function setupMediaSessionHandlers() {
+      if (!("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.setActionHandler("play", () => {
+          userPausedMusic = false;
+          tryPlayCurrentTrack(true);
+        });
+        navigator.mediaSession.setActionHandler("pause", () => {
+          userPausedMusic = true;
+          bgMusicPlayer.pause();
+        });
+        navigator.mediaSession.setActionHandler("nexttrack", () => {
+          userPausedMusic = false;
+          consecutiveErrorSkips = 0;
+          loadTrackAt(currentTrackIndex + 1, false);
+          tryPlayCurrentTrack(true);
+        });
+        navigator.mediaSession.setActionHandler("previoustrack", () => {
+          userPausedMusic = false;
+          consecutiveErrorSkips = 0;
+          loadTrackAt(currentTrackIndex - 1, false);
+          tryPlayCurrentTrack(true);
+        });
+      } catch (e) {}
+    }
+
+    function updateMusicLabel(statusOverride) {
+      if (statusOverride) {
+        musicTrackLabel.textContent = statusOverride;
+        return;
+      }
       if (!playlistTracks.length) {
-        musicTrackLabel.textContent = "Nhạc trang chủ";
+        musicTrackLabel.textContent = "Đã tắt nhạc";
         return;
       }
       const idx = ((currentTrackIndex % playlistTracks.length) + playlistTracks.length) % playlistTracks.length;
@@ -2230,7 +2281,7 @@
 
     function updatePlaylistPreview() {
       if (!playlistTracks.length) {
-        musicPlaylistPreview.textContent = "Danh sách hiện tại: chưa có bài nhạc nào.";
+        musicPlaylistPreview.textContent = "Danh sách hiện tại: đã tắt nhạc (bấm 'Mặc định 5 file repo' để bật lại).";
         return;
       }
       const summary = playlistTracks.map((t, i) => {
@@ -2254,7 +2305,10 @@
 
     function normalizeMusicConfig(cfg) {
       if (!cfg || typeof cfg !== "object") {
-        return { title: "", tracks: [] };
+        return { disabled: false, title: "", tracks: DEFAULT_PLAYLIST.map(t => ({ ...t })) };
+      }
+      if (cfg.disabled === true) {
+        return { disabled: true, title: "", tracks: [] };
       }
       const title = String(cfg.title || "").trim();
       let tracks = [];
@@ -2277,7 +2331,6 @@
           .filter(Boolean);
       } else if (cfg.src) {
         const rawSrc = String(cfg.src).trim();
-        // Nếu người dùng nhập nhiều link cách nhau bằng xuống dòng/dấu phẩy (trừ data: URL)
         if (!rawSrc.startsWith("data:") && /[\r\n,]/.test(rawSrc)) {
           tracks = parseLinesToTracks(rawSrc, title);
         } else {
@@ -2285,40 +2338,78 @@
         }
       }
 
-      return { title, tracks };
+      if (!tracks.length) {
+        tracks = DEFAULT_PLAYLIST.map(t => ({ ...t }));
+      }
+
+      return { disabled: false, title, tracks };
     }
 
-    function tryPlayCurrentTrack() {
-      if (!playlistTracks.length || userPausedMusic) return;
-      bgMusicPlayer.play().then(() => {
-        consecutiveErrorSkips = 0;
-        musicToggleIcon.className = "fa-solid fa-pause";
-      }).catch(() => {
-        musicToggleIcon.className = "fa-solid fa-play";
-      });
+    bgMusicPlayer.addEventListener("play", () => {
+      musicToggleIcon.className = "fa-solid fa-pause";
+      updateMusicLabel();
+      updateMediaSessionMetadata();
+      if ("mediaSession" in navigator) {
+        try { navigator.mediaSession.playbackState = "playing"; } catch (e) {}
+      }
+    });
+
+    bgMusicPlayer.addEventListener("pause", () => {
+      musicToggleIcon.className = "fa-solid fa-play";
+      if ("mediaSession" in navigator) {
+        try { navigator.mediaSession.playbackState = "paused"; } catch (e) {}
+      }
+    });
+
+    function tryPlayCurrentTrack(fromUserGesture = false) {
+      if (!playlistTracks.length) return;
+      if (!fromUserGesture && userPausedMusic) return;
+
+      const playPromise = bgMusicPlayer.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          consecutiveErrorSkips = 0;
+          musicToggleIcon.className = "fa-solid fa-pause";
+          updateMusicLabel();
+          updateMediaSessionMetadata();
+        }).catch((err) => {
+          musicToggleIcon.className = "fa-solid fa-play";
+          if (err && err.name === "NotAllowedError") {
+            updateMusicLabel("Chạm màn hình để bật nhạc ▶");
+          } else {
+            updateMusicLabel(`Lỗi phát: ${err && err.name ? err.name : "kiểm tra file"}`);
+          }
+        });
+      }
     }
 
-    function bindUnlockOnce() {
+    function bindUnlockEvents() {
       const unlockHandler = () => {
-        if (playlistTracks.length && bgMusicPlayer.paused && !userPausedMusic) {
+        if (!playlistTracks.length || userPausedMusic) return;
+        if (!bgMusicPlayer.getAttribute("src")) {
+          loadTrackAt(currentTrackIndex, false);
+        }
+        if (bgMusicPlayer.paused) {
           bgMusicPlayer.play().then(() => {
             consecutiveErrorSkips = 0;
             musicToggleIcon.className = "fa-solid fa-pause";
+            updateMusicLabel();
+            updateMediaSessionMetadata();
           }).catch(() => {});
         }
-        document.removeEventListener("pointerdown", unlockHandler);
-        document.removeEventListener("keydown", unlockHandler);
       };
-      document.addEventListener("pointerdown", unlockHandler, { once: true });
-      document.addEventListener("keydown", unlockHandler, { once: true });
+      ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
+        document.addEventListener(evt, unlockHandler, { passive: true });
+      });
     }
 
     function loadTrackAt(index, shouldPlay = true) {
       if (!playlistTracks.length) {
         bgMusicPlayer.pause();
         bgMusicPlayer.removeAttribute("src");
-        musicPill.classList.remove("has-track");
+        musicPill.classList.add("has-track");
         musicToggleIcon.className = "fa-solid fa-play";
+        updateMusicLabel("Đã tắt nhạc");
         updatePlaylistPreview();
         return;
       }
@@ -2328,25 +2419,23 @@
       musicPill.classList.add("has-track");
       updateMusicLabel();
       updatePlaylistPreview();
+      updateMediaSessionMetadata();
 
       bgMusicPlayer.src = track.src;
       bgMusicPlayer.load();
 
       if (shouldPlay && !userPausedMusic) {
-        tryPlayCurrentTrack();
-        bindUnlockOnce();
+        tryPlayCurrentTrack(false);
       } else {
         musicToggleIcon.className = "fa-solid fa-play";
       }
     }
 
-    // Khi hết 1 bài -> tự chuyển bài tiếp theo; hết danh sách thì quay về index 0
     bgMusicPlayer.addEventListener("ended", () => {
       if (!playlistTracks.length || userPausedMusic) return;
       loadTrackAt(currentTrackIndex + 1, true);
     });
 
-    // Nếu 1 file lỗi/404 -> bỏ qua sang bài tiếp theo để không kẹt playlist
     bgMusicPlayer.addEventListener("error", () => {
       if (!playlistTracks.length || !bgMusicPlayer.getAttribute("src")) return;
       consecutiveErrorSkips += 1;
@@ -2354,6 +2443,7 @@
         loadTrackAt(currentTrackIndex + 1, true);
       } else {
         musicToggleIcon.className = "fa-solid fa-play";
+        updateMusicLabel("Không tải được file .mp3");
       }
     });
 
@@ -2362,7 +2452,8 @@
       playlistTracks = normalized.tracks;
       consecutiveErrorSkips = 0;
 
-      if (!playlistTracks.length) {
+      if (normalized.disabled || !playlistTracks.length) {
+        playlistTracks = [];
         loadTrackAt(0, false);
         return;
       }
@@ -2384,17 +2475,17 @@
         if (raw) {
           const cfg = JSON.parse(raw);
           const normalized = normalizeMusicConfig(cfg);
-          if (normalized.tracks.length > 0) {
-            musicTitleInput.value = normalized.title || "";
-            syncTextareaFromPlaylist();
-            applyMusicConfig(normalized, true);
-          } else {
-            updatePlaylistPreview();
-          }
+          musicTitleInput.value = normalized.title || "";
+          playlistTracks = normalized.tracks;
+          syncTextareaFromPlaylist();
+          applyMusicConfig(normalized, !normalized.disabled);
+          return;
         }
-      } catch (e) {
-        updatePlaylistPreview();
-      }
+      } catch (e) {}
+
+      playlistTracks = DEFAULT_PLAYLIST.map(t => ({ ...t }));
+      syncTextareaFromPlaylist();
+      applyMusicConfig({ title: "", tracks: playlistTracks }, true);
     }
 
     musicFileInput.addEventListener("change", () => {
@@ -2426,7 +2517,7 @@
     });
 
     saveMusicBtn.addEventListener("click", () => {
-      const title = musicTitleInput.value.trim() || "Nhạc trang chủ";
+      const title = musicTitleInput.value.trim();
       const quickVal = musicUrlInput.value.trim();
       const textTracks = parseLinesToTracks(musicPlaylistTextarea.value, "");
       const dataTracks = playlistTracks.filter(t => t.src && t.src.startsWith("data:"));
@@ -2439,9 +2530,12 @@
         });
       }
 
-      if (!merged.length) return;
+      if (!merged.length) {
+        merged = DEFAULT_PLAYLIST.map(t => ({ ...t }));
+      }
 
       const cfg = {
+        disabled: false,
         title,
         src: merged[0].src,
         tracks: merged
@@ -2452,6 +2546,7 @@
       } catch (e) {}
 
       musicUrlInput.value = "";
+      playlistTracks = merged;
       syncTextareaFromPlaylist();
       applyMusicConfig(cfg, true);
 
@@ -2459,32 +2554,57 @@
       setTimeout(() => { saveMusicBtn.textContent = "Lưu & Phát playlist"; }, 1400);
     });
 
+    resetMusicBtn.addEventListener("click", () => {
+      userPausedMusic = false;
+      consecutiveErrorSkips = 0;
+      musicTitleInput.value = "";
+      musicUrlInput.value = "";
+      playlistTracks = DEFAULT_PLAYLIST.map(t => ({ ...t }));
+      syncTextareaFromPlaylist();
+      const cfg = {
+        disabled: false,
+        title: "",
+        src: playlistTracks[0].src,
+        tracks: playlistTracks
+      };
+      try {
+        localStorage.setItem(MUSIC_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+      applyMusicConfig(cfg, true);
+    });
+
     clearMusicBtn.addEventListener("click", () => {
       playlistTracks = [];
       currentTrackIndex = 0;
-      userPausedMusic = false;
+      userPausedMusic = true;
       consecutiveErrorSkips = 0;
       musicTitleInput.value = "";
       musicUrlInput.value = "";
       musicFileInput.value = "";
       musicPlaylistTextarea.value = "";
       try {
-        localStorage.removeItem(MUSIC_KEY);
+        localStorage.setItem(MUSIC_KEY, JSON.stringify({ disabled: true, title: "", src: "", tracks: [] }));
       } catch (e) {}
-      applyMusicConfig(null, false);
+      applyMusicConfig({ disabled: true }, false);
     });
 
-    musicToggleBtn.addEventListener("click", () => {
-      if (!playlistTracks.length) return;
+    musicToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!playlistTracks.length) {
+        playlistTracks = DEFAULT_PLAYLIST.map(t => ({ ...t }));
+        syncTextareaFromPlaylist();
+        userPausedMusic = false;
+        loadTrackAt(0, false);
+        tryPlayCurrentTrack(true);
+        return;
+      }
       if (!bgMusicPlayer.getAttribute("src")) {
         loadTrackAt(currentTrackIndex, false);
       }
       if (bgMusicPlayer.paused) {
         userPausedMusic = false;
         consecutiveErrorSkips = 0;
-        bgMusicPlayer.play().then(() => {
-          musicToggleIcon.className = "fa-solid fa-pause";
-        }).catch(() => {});
+        tryPlayCurrentTrack(true);
       } else {
         userPausedMusic = true;
         bgMusicPlayer.pause();
@@ -2492,19 +2612,21 @@
       }
     });
 
-    musicNextBtn.addEventListener("click", () => {
+    musicNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (!playlistTracks.length) return;
       userPausedMusic = false;
       consecutiveErrorSkips = 0;
-      loadTrackAt(currentTrackIndex + 1, true);
+      loadTrackAt(currentTrackIndex + 1, false);
+      tryPlayCurrentTrack(true);
     });
 
     window.addEventListener("load", () => {
-      tryPlayCurrentTrack();
+      tryPlayCurrentTrack(false);
     });
 
     function buildFullConfigObject() {
-      const musicTitle = musicTitleInput.value.trim() || "Nhạc trang chủ";
+      const musicTitle = musicTitleInput.value.trim();
       const textTracks = parseLinesToTracks(musicPlaylistTextarea.value, "");
       const dataTracks = playlistTracks.filter(t => t.src && t.src.startsWith("data:"));
       const combinedTracks = [...dataTracks, ...textTracks];
@@ -2514,6 +2636,7 @@
         profile: PROFILE,
         categories: CATEGORIES,
         music: {
+          disabled: finalTracks.length === 0,
           title: musicTitle,
           src: finalTracks[0] ? finalTracks[0].src : "",
           tracks: finalTracks
@@ -2609,22 +2732,21 @@
         refreshCurrentView();
       }
 
-      if (data.music) {
+      if (data.music && (data.music.disabled || (Array.isArray(data.music.tracks) && data.music.tracks.length > 0) || data.music.src)) {
         const normalizedMusic = normalizeMusicConfig(data.music);
-        if (normalizedMusic.tracks.length > 0) {
-          const savedObj = {
-            title: normalizedMusic.title,
-            src: normalizedMusic.tracks[0].src,
-            tracks: normalizedMusic.tracks
-          };
-          try {
-            localStorage.setItem(MUSIC_KEY, JSON.stringify(savedObj));
-          } catch (e) {}
-          if (!musicTitleInput.value) musicTitleInput.value = normalizedMusic.title || "";
-          playlistTracks = normalizedMusic.tracks;
-          syncTextareaFromPlaylist();
-          applyMusicConfig(savedObj, true);
-        }
+        const savedObj = {
+          disabled: normalizedMusic.disabled,
+          title: normalizedMusic.title,
+          src: normalizedMusic.tracks[0] ? normalizedMusic.tracks[0].src : "",
+          tracks: normalizedMusic.tracks
+        };
+        try {
+          localStorage.setItem(MUSIC_KEY, JSON.stringify(savedObj));
+        } catch (e) {}
+        musicTitleInput.value = normalizedMusic.title || "";
+        playlistTracks = normalizedMusic.tracks;
+        syncTextareaFromPlaylist();
+        applyMusicConfig(savedObj, !normalizedMusic.disabled);
       }
 
       if (adminPanel.classList.contains("open")) {
@@ -3250,6 +3372,8 @@
     syncAdminTier1Selection();
     populateFbInputs();
     renderProfile();
+    setupMediaSessionHandlers();
+    bindUnlockEvents();
     loadMusicConfig();
     renderCategoriesView();
     syncFromCloud();
