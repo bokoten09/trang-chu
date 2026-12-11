@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nguyen Bang - Menu Game Hub</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --bg-dark: #0b0717;
-      --bg-card: #150d2b;
+      --bg-dark: #090614;
+      --bg-card: #140d29;
       --border-glow: rgba(155, 89, 255, 0.35);
       --accent-purple: #9b59ff;
       --accent-cyan: #00d2ff;
@@ -21,6 +21,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     html {
@@ -28,17 +29,17 @@
     }
 
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle at top right, #231147 0%, #0d081c 45%, #07050f 100%);
+      background: var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     a {
-      color: inherit;
       text-decoration: none;
+      color: inherit;
     }
 
     .app-shell {
@@ -48,16 +49,16 @@
     }
 
     .sidebar {
-      width: 230px;
-      background: #110a24;
+      width: 228px;
+      background: linear-gradient(180deg, #100924 0%, #0b061a 100%);
       border-right: 1px solid rgba(155, 89, 255, 0.22);
       padding: 20px 14px;
       display: flex;
       flex-direction: column;
       gap: 24px;
       flex-shrink: 0;
-      z-index: 200;
       transition: transform 0.25s ease;
+      z-index: 400;
     }
 
     .brand-logo {
@@ -72,15 +73,17 @@
       height: 34px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
+      background: #1a1233;
     }
 
     .brand-title {
-      font-family: "Segoe Script", "Brush Script MT", cursive;
-      font-size: 22px;
-      font-weight: 700;
-      color: #e0aaff;
-      text-shadow: 0 0 12px rgba(155, 89, 255, 0.55);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, #c89bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .side-nav {
@@ -101,36 +104,32 @@
       transition: all 0.2s ease;
     }
 
+    .side-link:hover,
+    .side-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(155, 89, 255, 0.24), rgba(0, 210, 255, 0.08));
+      box-shadow: inset 3px 0 0 var(--accent-cyan);
+    }
+
     .side-link i {
       width: 18px;
       text-align: center;
       font-size: 15px;
     }
 
-    .side-link:hover {
-      color: #ffffff;
-      background: rgba(155, 89, 255, 0.14);
-    }
-
-    .side-link.active {
-      color: #ffffff;
-      background: linear-gradient(90deg, rgba(155, 89, 255, 0.28), rgba(155, 89, 255, 0.06));
-      border-left: 3px solid var(--accent-purple);
-    }
-
     .side-tier1-wrap {
-      border-top: 1px solid rgba(155, 89, 255, 0.18);
-      padding-top: 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      border-top: 1px solid rgba(155, 89, 255, 0.18);
+      padding-top: 14px;
     }
 
     .side-tier1-label {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: var(--text-muted);
       padding: 0 10px 4px;
     }
@@ -144,20 +143,15 @@
       border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
-      color: #cfc6eb;
+      color: #d6cff0;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .side-tier1-item:hover {
-      background: rgba(155, 89, 255, 0.16);
-      color: #ffffff;
-    }
-
+    .side-tier1-item:hover,
     .side-tier1-item.active {
-      background: rgba(0, 210, 255, 0.16);
+      background: rgba(155, 89, 255, 0.2);
       color: #ffffff;
-      border: 1px solid rgba(0, 210, 255, 0.35);
     }
 
     .main-content {
@@ -1252,7 +1246,7 @@
 </head>
 <body>
 
-  <audio id="bgMusicPlayer" playsinline preload="auto"></audio>
+  <audio id="bgMusicPlayer" autoplay playsinline preload="auto"></audio>
   <input type="file" id="perItemImageInput" accept="image/*" style="display: none;" />
 
   <div class="app-shell">
@@ -1294,7 +1288,7 @@
             <span id="clock">00:00:00</span>
           </div>
 
-          <div class="music-pill" id="musicPill">
+          <div class="music-pill has-track" id="musicPill">
             <button type="button" class="music-toggle-btn" id="musicToggleBtn" title="Phát / Tạm dừng nhạc">
               <i class="fa-solid fa-play" id="musicToggleIcon"></i>
             </button>
@@ -1466,7 +1460,7 @@
           ></textarea>
           <div class="music-playlist-preview" id="musicPlaylistPreview"></div>
           <p class="music-hint">
-            Nhạc chạy lần lượt từ đầu đến hết danh sách rồi tự quay lại bài 1. Khi thoát ra màn hình chính hoặc đổi ứng dụng nhạc vẫn chạy nền; chỉ dừng khi bạn bấm nút dừng, xoá tab, hoặc mở video/nhạc khác chiếm quyền âm thanh.
+            Nhạc sẽ tự động chạy khi vào trang (nếu trình duyệt cho phép), chạy hết danh sách rồi quay lại bài 1. Khi thoát ra màn hình chính hoặc đổi ứng dụng nhạc vẫn chạy nền; chỉ dừng khi bạn bấm nút dừng, xoá tab, hoặc mở âm thanh/video khác chiếm quyền phát.
           </p>
         </div>
 
@@ -2184,7 +2178,6 @@
       }
     });
 
-    /* ================= HỆ THỐNG PHÁT PLAYLIST NHẠC NỀN & LẶP VÒNG ================= */
     const bgMusicPlayer = document.getElementById("bgMusicPlayer");
     const musicPill = document.getElementById("musicPill");
     const musicToggleBtn = document.getElementById("musicToggleBtn");
@@ -2204,6 +2197,7 @@
     let currentTrackIndex = 0;
     let userPausedMusic = false;
     let consecutiveErrorSkips = 0;
+    let autoPlayRetryTimer = null;
 
     function getShortTrackName(src, fallbackTitle, idx, total) {
       let clean = fallbackTitle || "";
@@ -2346,6 +2340,10 @@
     }
 
     bgMusicPlayer.addEventListener("play", () => {
+      if (autoPlayRetryTimer) {
+        clearInterval(autoPlayRetryTimer);
+        autoPlayRetryTimer = null;
+      }
       musicToggleIcon.className = "fa-solid fa-pause";
       updateMusicLabel();
       updateMediaSessionMetadata();
@@ -2364,6 +2362,9 @@
     function tryPlayCurrentTrack(fromUserGesture = false) {
       if (!playlistTracks.length) return;
       if (!fromUserGesture && userPausedMusic) return;
+      if (!bgMusicPlayer.getAttribute("src")) {
+        loadTrackAt(currentTrackIndex, false);
+      }
 
       const playPromise = bgMusicPlayer.play();
       if (playPromise && typeof playPromise.then === "function") {
@@ -2374,14 +2375,38 @@
           updateMediaSessionMetadata();
         }).catch((err) => {
           musicToggleIcon.className = "fa-solid fa-play";
-          if (err && err.name === "NotAllowedError") {
-            updateMusicLabel("Chạm màn hình để bật nhạc ▶");
-          } else {
+          if (!fromUserGesture && err && err.name === "NotAllowedError") {
+            updateMusicLabel("Auto bật (chạm để mở) ▶");
+          } else if (fromUserGesture) {
             updateMusicLabel(`Lỗi phát: ${err && err.name ? err.name : "kiểm tra file"}`);
           }
         });
       }
     }
+
+    function scheduleAutoPlayAttempt() {
+      if (!playlistTracks.length || userPausedMusic) return;
+      tryPlayCurrentTrack(false);
+
+      if (!autoPlayRetryTimer) {
+        let attempts = 0;
+        autoPlayRetryTimer = setInterval(() => {
+          attempts += 1;
+          if (!bgMusicPlayer.paused || userPausedMusic || !playlistTracks.length || attempts > 12) {
+            clearInterval(autoPlayRetryTimer);
+            autoPlayRetryTimer = null;
+            return;
+          }
+          tryPlayCurrentTrack(false);
+        }, 700);
+      }
+    }
+
+    bgMusicPlayer.addEventListener("canplay", () => {
+      if (!userPausedMusic && bgMusicPlayer.paused) {
+        tryPlayCurrentTrack(false);
+      }
+    });
 
     function bindUnlockEvents() {
       const unlockHandler = () => {
@@ -2421,6 +2446,7 @@
       updatePlaylistPreview();
       updateMediaSessionMetadata();
 
+      bgMusicPlayer.autoplay = !userPausedMusic;
       bgMusicPlayer.src = track.src;
       bgMusicPlayer.load();
 
@@ -2454,12 +2480,16 @@
 
       if (normalized.disabled || !playlistTracks.length) {
         playlistTracks = [];
+        userPausedMusic = true;
         loadTrackAt(0, false);
         return;
       }
 
       userPausedMusic = false;
       loadTrackAt(0, shouldAutoPlay);
+      if (shouldAutoPlay) {
+        scheduleAutoPlayAttempt();
+      }
     }
 
     function syncTextareaFromPlaylist() {
@@ -2578,6 +2608,10 @@
       currentTrackIndex = 0;
       userPausedMusic = true;
       consecutiveErrorSkips = 0;
+      if (autoPlayRetryTimer) {
+        clearInterval(autoPlayRetryTimer);
+        autoPlayRetryTimer = null;
+      }
       musicTitleInput.value = "";
       musicUrlInput.value = "";
       musicFileInput.value = "";
@@ -2621,8 +2655,12 @@
       tryPlayCurrentTrack(true);
     });
 
+    window.addEventListener("DOMContentLoaded", () => {
+      scheduleAutoPlayAttempt();
+    });
+
     window.addEventListener("load", () => {
-      tryPlayCurrentTrack(false);
+      scheduleAutoPlayAttempt();
     });
 
     function buildFullConfigObject() {
@@ -3377,6 +3415,7 @@
     loadMusicConfig();
     renderCategoriesView();
     syncFromCloud();
+    scheduleAutoPlayAttempt();
   </script>
 </body>
 </html>
